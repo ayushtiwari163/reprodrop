@@ -28,13 +28,13 @@ cookies and auth headers are never captured.
 
 ReproDrop is at **v0.1.1**, maintained by one person. What that means in practice:
 
-| Area              | Status                                                                                                                                                                                                                                                     |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dashboard and API | Working; covered by unit, integration and end-to-end tests in CI                                                                                                                                                                                           |
-| Chrome extension  | Working in Chromium 116+. Download the zip from [Releases](https://github.com/patchyard/reprodrop/releases/latest) and load it unpacked; not in the Chrome Web Store yet                                                                                   |
-| Jira Cloud        | OAuth 2.0 (3LO) and issue creation are tested against a simulated Atlassian server, not yet against a real Jira site. The built-in mock works without an Atlassian account. See [docs/integrations/jira-live-test.md](docs/integrations/jira-live-test.md) |
-| Hosted version    | None. ReproDrop is self-hosted only                                                                                                                                                                                                                        |
-| Docker image      | Published for amd64 and arm64 at `ghcr.io/patchyard/reprodrop` from v0.1.2, or built locally with `docker compose up --build`                                                                                                                              |
+| Area              | Status                                                                                                                                                                                                                                                                |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dashboard and API | Working; covered by unit, integration and end-to-end tests in CI                                                                                                                                                                                                      |
+| Chrome extension  | Working in Chromium 116+. Download the zip from [Releases](https://github.com/patchyard/reprodrop/releases/latest) and load it unpacked; not in the Chrome Web Store yet                                                                                              |
+| Jira Cloud        | OAuth 2.0 (3LO) and issue creation are tested against a simulated Atlassian server, not yet against a real Jira site. The built-in mock works without an Atlassian account. See [docs/integrations/jira-live-test.md](docs/integrations/jira-live-test.md)            |
+| Hosted version    | A free, best-effort server at https://reprodrop.onrender.com (no uptime guarantee, no backups; [terms](https://patchyard.github.io/reprodrop/hosted/)). For anything you depend on, self-host, for free on [Render and Neon](docs/self-hosting/render.md) if you like |
+| Docker image      | Published for amd64 and arm64 at `ghcr.io/patchyard/reprodrop` from v0.1.2, or built locally with `docker compose up --build`                                                                                                                                         |
 
 Feedback and bug reports are welcome in [issues](https://github.com/patchyard/reprodrop/issues).
 

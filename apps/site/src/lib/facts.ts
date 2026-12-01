@@ -21,6 +21,7 @@ export const GOOD_FIRST_ISSUES_URL = `${REPO_URL}/labels/good%20first%20issue`;
 export const EXTENSION_PRIVACY_URL = `${REPO_URL}/blob/main/docs/legal/extension-privacy.md`;
 export const SECURITY_MODEL_URL = `${REPO_URL}/blob/main/docs/architecture/security.md`;
 export const SELF_HOSTING_URL = `${REPO_URL}/blob/main/docs/self-hosting/docker.md`;
+export const RENDER_GUIDE_URL = `${REPO_URL}/blob/main/docs/self-hosting/render.md`;
 export const PRODUCTION_URL = `${REPO_URL}/blob/main/docs/self-hosting/production.md`;
 export const JIRA_DOC_URL = `${REPO_URL}/blob/main/docs/integrations/jira.md`;
 export const JIRA_LIVE_TEST_URL = `${REPO_URL}/blob/main/docs/integrations/jira-live-test.md`;
@@ -41,11 +42,11 @@ export const DOCKER_IMAGE = "ghcr.io/patchyard/reprodrop";
  */
 export const JIRA_STATUS: { verified: boolean; date?: string } = { verified: false };
 
-/** Where to register interest in a hosted version. Null until a dedicated poll exists. */
-export const HOSTED_INTEREST_URL: string | null = null;
+/** The free, best-effort ReproDrop server run by Patchyard (Render + Neon, see docs/self-hosting/render.md). */
+export const HOSTED_URL = "https://reprodrop.onrender.com";
 
-/** Project contact email. Null until the maintainer sets up a project address. */
-export const CONTACT_EMAIL: string | null = null;
+/** Project contact email: hosted-server account deletion and abuse reports. */
+export const CONTACT_EMAIL = "coded404@gmail.com";
 
 export const CLONE_COMMANDS = [
   `git clone ${REPO_URL}.git`,
