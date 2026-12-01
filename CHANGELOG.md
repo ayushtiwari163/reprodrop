@@ -7,11 +7,19 @@ release process.
 
 ## [Unreleased]
 
-### Moved
+## [0.1.2] - 2026-12-01
 
-- ReproDrop now lives in the Patchyard organization: https://github.com/patchyard/reprodrop. Old
-  GitHub links redirect. The website is at https://patchyard.github.io/reprodrop/, and Docker images
-  are published to `ghcr.io/patchyard/reprodrop` from the next release.
+### Highlights
+
+- ReproDrop now lives in the Patchyard organization (https://github.com/patchyard/reprodrop) and
+  has a website: https://patchyard.github.io/reprodrop/. Docker images are published to
+  `ghcr.io/patchyard/reprodrop` from this release.
+- A ReproDrop server's home page now says what it is and how to sign in, instead of showing a
+  marketing page.
+
+### Changes to what's captured
+
+- None.
 
 ### Added
 
@@ -23,10 +31,20 @@ release process.
 
 ### Changed
 
+- Moved to the Patchyard organization. Old GitHub repository links redirect; the old website
+  address does not.
+- A server's home page (`/`) offers sign-in, account creation (when sign-up is open) and a link to
+  the extension.
 - Protected `main`, `qa` and `develop` branches with a pull-request-only promotion flow
   (develop → qa → main) enforced by a Branch policy check. See CONTRIBUTING.md.
-- A ReproDrop server's home page (`/`) now says what it is and offers sign-in, account creation (when
-  sign-up is open) and a link to the extension, instead of a marketing page.
+
+### Upgrade notes
+
+- If you run a published image, set `REPRODROP_IMAGE=ghcr.io/patchyard/reprodrop:0.1.2`. Images for
+  0.1.1 were published before the move and aren't available under the new path.
+- No database migrations and no new configuration.
+- The extension behaves the same as 0.1.1. Download the 0.1.2 zip from this release to stay on the
+  matching version.
 
 ## [0.1.1] - 2026-12-01
 
@@ -74,6 +92,7 @@ release process.
   mock), experimental Playwright test drafts, Docker Compose self-hosting, and CI with unit,
   integration and end-to-end tests.
 
-[Unreleased]: https://github.com/patchyard/reprodrop/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/patchyard/reprodrop/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/patchyard/reprodrop/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/patchyard/reprodrop/compare/c6ee57e...v0.1.1
 [0.1.0]: https://github.com/patchyard/reprodrop/commit/c6ee57e
