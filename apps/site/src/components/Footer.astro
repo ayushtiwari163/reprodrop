@@ -34,9 +34,9 @@ import { url } from "../lib/site";
     <nav aria-label="Community">
       <h2>Community</h2>
       <a href={DISCUSSIONS_URL} data-track="outbound/discussions">Discussions</a>
-      <a href={url("/hosted/")} data-track="cta/hosted-interest">Hosted version</a>
+      <a href={url("/hosted/")} data-track="cta/hosted-page">Free hosted server</a>
       <a href={SECURITY_URL}>Report a vulnerability</a>
-      {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     </nav>
     <nav aria-label="Legal">
       <h2>Legal</h2>

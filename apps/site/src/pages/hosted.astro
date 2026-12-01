@@ -1,41 +1,87 @@
 ---
 import Base from "../layouts/Base.astro";
-import { HOSTED_INTEREST_URL, IDEAS_URL } from "../lib/facts";
+import { CONTACT_EMAIL, HOSTED_URL, SELF_HOSTING_URL } from "../lib/facts";
 import { url } from "../lib/site";
 
-const interestUrl = HOSTED_INTEREST_URL ?? IDEAS_URL;
+const host = new URL(HOSTED_URL).host;
 ---
 
 <Base
-  title="Hosted version"
-  description="There is no hosted ReproDrop. It's self-hosted only. If your team would use a hosted version, say so in GitHub Discussions."
+  title="Free hosted server"
+  description="Try ReproDrop without running anything: a free, best-effort ReproDrop server run by Patchyard. What to expect, where your data lives and how to get it deleted."
   path="/hosted/"
 >
-  <section class="container section narrow">
-    <h1 class="page-title">Is there a hosted ReproDrop?</h1>
+  <section class="container section narrow prose-page">
+    <h1 class="page-title">Use ReproDrop without running a server</h1>
     <p class="lede">
-      No. ReproDrop is self-hosted only: you run one container and Postgres on a server you control.
-    </p>
-    <p>
-      We're gauging whether a hosted version would be useful. There's no date, no price and no
-      early-access list, and we won't imply there is one.
-    </p>
-    <p>
-      If your team would use a hosted ReproDrop, or needs a different kind of license, say so in
-      GitHub Discussions. It's public and uses your GitHub account; subscribe to the discussion to
-      hear if anything changes.
+      There's a free ReproDrop server at <a href={HOSTED_URL}>{host}</a>, run by Patchyard on free
+      hosting. Create an account, then point the extension at it.
     </p>
     <div class="hero__cta">
-      <a
-        class="rd-btn rd-btn--primary"
-        href={interestUrl}
-        data-track="cta/hosted-interest-discussion"
+      <a class="rd-btn rd-btn--primary rd-btn--lg" href={HOSTED_URL} data-track="cta/hosted-open"
+        >Open the free server</a
       >
-        Tell us in GitHub Discussions
-      </a>
-      <a class="rd-btn" href={url("/#self-host")} data-track="cta/selfhost-hosted"
-        >Self-host it today</a
+      <a class="rd-btn rd-btn--lg" href={url("/#self-host")} data-track="cta/selfhost-hosted"
+        >Self-host instead</a
       >
     </div>
+
+    <h2>What to expect</h2>
+    <ul>
+      <li>
+        <strong>It's free and best-effort.</strong> There's no uptime guarantee and no backups. Don't
+        rely on it for anything you can't afford to lose.
+      </li>
+      <li>
+        <strong>It sleeps.</strong> After about 15 minutes without visitors the server stops, and the
+        next request takes about a minute while it starts. If a submission fails while it wakes, submit
+        again from the review page: it picks up where it stopped.
+      </li>
+      <li>
+        <strong>Small limits.</strong> Screenshots can be up to 2 MB each, and total storage is small.
+        We may limit or remove accounts that use far more than their share.
+      </li>
+      <li>
+        <strong>Jira runs in its built-in mock mode</strong> on this server, so issues aren't sent to
+        a real Jira site. To connect your own Jira Cloud, self-host.
+      </li>
+    </ul>
+
+    <h2 id="terms">Your data on the free server</h2>
+    <ul>
+      <li>
+        The extension captures the same things it always does, and never captures passwords, card
+        numbers, form values, cookies or request bodies. See
+        <a href={url("/#privacy")}>what's captured</a>.
+      </li>
+      <li>
+        Reports and screenshots are stored in the United States, on Render (Virginia) and Neon (US
+        East).
+      </li>
+      <li>
+        Only people in your organization can see your reports, unless you create a share link. We
+        have database access to run the service, and look at report contents only to investigate
+        abuse or a fault. We don't sell or share your data.
+      </li>
+      <li>
+        Reports are deleted after 90 days unless your organization's admins change the retention
+        period on the <strong>Privacy</strong> page. You can delete any report from its page at any time.
+      </li>
+      <li>
+        Deleting an account isn't self-service yet. Email
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from the address you signed up with, and
+        we'll delete the account and its reports.
+      </li>
+      <li>
+        We remove accounts that upload illegal content, attack the service or use it to collect
+        other people's data. Report abuse to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a
+        >.
+      </li>
+    </ul>
+    <p>
+      If your reports may contain anything sensitive, or you need guarantees, run your own server.
+      It's one container plus Postgres (<a href={SELF_HOSTING_URL}>Docker guide</a>), and there's a
+      free option on Render and Neon too.
+    </p>
   </section>
 </Base>
