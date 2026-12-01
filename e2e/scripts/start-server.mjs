@@ -52,6 +52,8 @@ const child = spawn(process.execPath, [server], {
     APP_URL: process.env.E2E_APP_URL ?? `http://127.0.0.1:${port}`,
     DATABASE_URL: databaseUrl.toString(),
     DATA_DIR: dataDir,
+    // E2E_STORAGE_DRIVER=postgres runs the suite with attachments stored in the database.
+    STORAGE_DRIVER: process.env.E2E_STORAGE_DRIVER ?? "local",
     WEB_DIST_DIR: web,
     MIGRATIONS_DIR: path.join(root, "infra/migrations"),
     MIGRATE_ON_START: "true",

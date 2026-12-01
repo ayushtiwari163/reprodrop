@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  customType,
   index,
   integer,
   jsonb,
@@ -453,6 +454,23 @@ export const auditLogs = pgTable(
   (t) => [index("audit_logs_org_created_idx").on(t.organizationId, t.createdAt)],
 );
 
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType: () => "bytea",
+});
+
+/**
+ * Attachment bytes for the `postgres` storage driver (STORAGE_DRIVER=postgres), used on hosts
+ * whose disk doesn't survive a restart. It's a storage backend, not tenant data: rows are only
+ * reached by storage key through the Storage interface, after `report_attachments` (which
+ * carries `organization_id`) has authorized the request.
+ */
+export const attachmentBlobs = pgTable("attachment_blobs", {
+  key: text("key").primaryKey(),
+  contentType: text("content_type").notNull(),
+  data: bytea("data").notNull(),
+  createdAt: createdAt(),
+});
+
 export type User = typeof users.$inferSelect;
 export type Organization = typeof organizations.$inferSelect;
 export type OrganizationMember = typeof organizationMembers.$inferSelect;
@@ -466,5 +484,6 @@ export type IntegrationToken = typeof integrationTokens.$inferSelect;
 export type JiraIssue = typeof jiraIssues.$inferSelect;
 export type ShareLink = typeof shareLinks.$inferSelect;
 export type AuditLog = typeof auditLogs.$inferSelect;
+export type AttachmentBlob = typeof attachmentBlobs.$inferSelect;
 export type ApiToken = typeof apiTokens.$inferSelect;
 export type Session = typeof sessions.$inferSelect;
