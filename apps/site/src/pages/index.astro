@@ -16,6 +16,7 @@ import {
   JIRA_STATUS,
   NEVER_CAPTURED,
   PRODUCTION_URL,
+  RENDER_GUIDE_URL,
   RELEASES_URL,
   REPO_URL,
   ROADMAP_URL,
@@ -47,7 +48,7 @@ const jiraLine = JIRA_STATUS.verified
 const faqs: Array<{ q: string; a: string }> = [
   {
     q: "Is there a hosted version?",
-    a: "No. ReproDrop is self-hosted only: one container and Postgres on a server you control. If you'd use a hosted version, tell us on the hosted page.",
+    a: "There's a free, best-effort server run by Patchyard: no uptime guarantee, no backups, and it sleeps when idle. For anything you depend on, self-host: one container and Postgres.",
   },
   {
     q: "Is the extension in the Chrome Web Store?",
@@ -480,6 +481,9 @@ const faqs: Array<{ q: string; a: string }> = [
         </p>
         <ul class="checklist">
           <li>Docker with Compose, or Node 22 and Postgres 13+</li>
+          <li>
+            Free option: Render plus Neon's free Postgres (<a href={RENDER_GUIDE_URL}>guide</a>)
+          </li>
           <li>Published image for amd64 and arm64: <code>{DOCKER_IMAGE}:{VERSION}</code></li>
           <li>
             Extension: <a href={RELEASES_URL} data-track="cta/extension-zip">download the zip</a> from
@@ -495,6 +499,10 @@ const faqs: Array<{ q: string; a: string }> = [
             }
           </li>
         </ul>
+        <p class="small">
+          Don't want to run anything?
+          <a href={url("/hosted/")} data-track="cta/hosted-selfhost">Try the free hosted server</a>.
+        </p>
         <p class="muted small">
           <a href={SELF_HOSTING_URL}>Docker guide</a> · <a href={PRODUCTION_URL}
             >Production checklist</a
@@ -548,7 +556,7 @@ const faqs: Array<{ q: string; a: string }> = [
               {item.q === "Is there a hosted version?" && (
                 <>
                   {" "}
-                  <a href={url("/hosted/")}>Hosted version</a>
+                  <a href={url("/hosted/")}>About the free server</a>
                 </>
               )}
             </p>

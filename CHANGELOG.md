@@ -7,6 +7,12 @@ release process.
 
 ## [Unreleased]
 
+### Added
+
+- A free, best-effort ReproDrop server run by Patchyard at https://reprodrop.onrender.com. The
+  website's hosted page explains its limits, where data is stored and how to get an account
+  deleted.
+
 ## [0.1.3] - 2026-12-01
 
 ### Highlights
