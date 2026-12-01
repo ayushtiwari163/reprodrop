@@ -1,0 +1,66 @@
+[
+  { "name": "bug", "color": "d73a4a", "description": "Something isn't working" },
+  { "name": "enhancement", "color": "a2eeef", "description": "New feature or improvement" },
+  { "name": "documentation", "color": "0075ca", "description": "Docs, guides and examples" },
+  { "name": "question", "color": "d876e3", "description": "Better asked in Discussions → Q&A" },
+  { "name": "triage", "color": "fbca04", "description": "Needs a maintainer to look at it" },
+  {
+    "name": "needs reproduction",
+    "color": "fef2c0",
+    "description": "Can't act on it without steps or a ReproDrop report"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Small, well-scoped, with pointers to the code"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "The maintainer would welcome a pull request"
+  },
+  {
+    "name": "privacy",
+    "color": "b60205",
+    "description": "Changes what ReproDrop captures, stores or shares"
+  },
+  {
+    "name": "accessibility",
+    "color": "f143ab",
+    "description": "Barrier affecting people with disabilities"
+  },
+  {
+    "name": "breaking change",
+    "color": "e11d21",
+    "description": "Changes the API, configuration or data model incompatibly"
+  },
+  {
+    "name": "area: extension",
+    "color": "c5def5",
+    "description": "Chrome extension (apps/extension, packages/capture-engine)"
+  },
+  {
+    "name": "area: dashboard",
+    "color": "c5def5",
+    "description": "Dashboard (apps/web, packages/ui)"
+  },
+  {
+    "name": "area: api",
+    "color": "c5def5",
+    "description": "Server and database (apps/api, packages/database)"
+  },
+  {
+    "name": "area: jira",
+    "color": "c5def5",
+    "description": "Jira Cloud integration (packages/jira)"
+  },
+  {
+    "name": "area: self-hosting",
+    "color": "c5def5",
+    "description": "Docker, configuration, deployment"
+  },
+  { "name": "area: docs", "color": "c5def5", "description": "README and docs/" },
+  { "name": "duplicate", "color": "cfd3d7", "description": "Already reported" },
+  { "name": "invalid", "color": "e4e669", "description": "Not a ReproDrop problem" },
+  { "name": "wontfix", "color": "ffffff", "description": "Out of scope or declined" }
+]

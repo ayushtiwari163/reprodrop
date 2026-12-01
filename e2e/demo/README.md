@@ -17,6 +17,7 @@ docker compose up -d db                       # Postgres on 127.0.0.1:54329
 pnpm --filter @reprodrop/e2e demo:build       # API, dashboard, and the demo build of the extension
 pnpm --filter @reprodrop/e2e demo:video       # → media/reprodrop-demo.mp4 (1920×1080, 30 fps)
 pnpm --filter @reprodrop/e2e demo:screenshots # → media/screenshots/*.png (2× resolution)
+pnpm --filter @reprodrop/e2e demo:store-assets # → media/store/*.png (Chrome Web Store sizes)
 ```
 
 Each run recreates the `reprodrop_demo` database and uses port 3000 (API) and 4400 (shop), so

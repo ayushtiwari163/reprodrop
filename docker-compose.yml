@@ -31,7 +31,10 @@ services:
     build:
       context: .
       dockerfile: infra/docker/Dockerfile
-    image: reprodrop/reprodrop:local
+    # To run a published release instead of building locally, set
+    # REPRODROP_IMAGE=ghcr.io/ayushtiwari163/reprodrop:<version>, then
+    # docker compose pull web && docker compose up -d
+    image: ${REPRODROP_IMAGE:-reprodrop/reprodrop:local}
     restart: unless-stopped
     depends_on:
       db:

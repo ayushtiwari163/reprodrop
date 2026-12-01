@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Ask a question
+    url: https://github.com/ayushtiwari163/reprodrop/discussions/categories/q-a
+    about: Setup help and how-to questions get answered in Discussions.
+  - name: Suggest an idea
+    url: https://github.com/ayushtiwari163/reprodrop/discussions/categories/ideas
+    about: Early ideas are easier to shape in a discussion before they become an issue.
   - name: Report a security vulnerability
-    url: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
-    about: Please report security issues privately via the repository's Security tab, as described in SECURITY.md.
+    url: https://github.com/ayushtiwari163/reprodrop/security/advisories/new
+    about: Please report security issues privately, as described in SECURITY.md.

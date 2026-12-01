@@ -1,0 +1,12 @@
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you build or set up?
+      description: A deployment, an integration, a workflow. Screenshots welcome; remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: learned
+    attributes:
+      label: Anything others should know?

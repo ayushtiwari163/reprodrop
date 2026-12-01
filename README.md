@@ -126,18 +126,15 @@ security model.
 - [Production deployment](docs/self-hosting/production.md)
 - [Jira Cloud integration](docs/integrations/jira.md)
 - [Verifying Jira against a real site](docs/integrations/jira-live-test.md)
+- [Extension privacy policy](docs/legal/extension-privacy.md)
+- [Releasing](docs/releasing.md)
+- [Discussions guidelines](docs/community/discussions.md)
 
 ## Roadmap
 
-The MVP focuses on Chrome and Jira Cloud. The architecture leaves room for these next:
-
-- Linear and GitHub Issues integrations
-- Slack and Microsoft Teams notifications
-- Session replay
-- AI-assisted reproduction summaries (opt-in, never on by default)
-- Duplicate detection
-- Team analytics
-- Firefox and Safari extensions
+See [ROADMAP.md](ROADMAP.md). In short: get the extension into the Chrome Web Store, verify Jira
+against a real Atlassian site, then usage stats that stay on your server, Linear and GitHub Issues
+integrations, and Slack and Teams notifications. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 

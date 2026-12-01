@@ -42,8 +42,27 @@ body:
     id: version
     attributes:
       label: ReproDrop version or commit
+      description: Shown at /api/health on your server, or `git rev-parse --short HEAD`.
     validations:
       required: true
+  - type: dropdown
+    id: extension-source
+    attributes:
+      label: Where did the extension come from?
+      options:
+        - Not relevant (server or dashboard problem)
+        - Release zip from GitHub
+        - Built from source
+        - Chrome Web Store
+  - type: dropdown
+    id: jira-mode
+    attributes:
+      label: Jira
+      description: Integrations shows "Mock mode" when no Atlassian credentials are configured.
+      options:
+        - Not used
+        - Mock mode
+        - Connected to a real Jira Cloud site
   - type: input
     id: environment
     attributes:

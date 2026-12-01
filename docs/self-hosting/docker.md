@@ -41,6 +41,19 @@ Edit `.env`, then `docker compose up -d` again:
 
 All variables: [../setup/configuration.md](../setup/configuration.md).
 
+## Use a published image
+
+From v0.1.1, every release publishes `ghcr.io/ayushtiwari163/reprodrop:<version>` (amd64 and
+arm64). To run it instead of building locally:
+
+```bash
+echo "REPRODROP_IMAGE=ghcr.io/ayushtiwari163/reprodrop:0.1.1" >> .env
+docker compose pull web
+docker compose up -d
+```
+
+Pin an exact version in production and upgrade deliberately; `:latest` follows the newest release.
+
 ## Operations
 
 ```bash

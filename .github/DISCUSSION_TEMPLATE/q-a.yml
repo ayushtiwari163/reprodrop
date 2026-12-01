@@ -1,0 +1,23 @@
+title: "[Q&A] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for asking. Please remove tokens, passwords and private URLs from anything you paste.
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ReproDrop version and how you run it
+      placeholder: 0.1.1, Docker Compose on Ubuntu 24.04

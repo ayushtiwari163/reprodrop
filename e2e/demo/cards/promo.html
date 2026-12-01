@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ReproDrop promo tile</title>
+    <link rel="stylesheet" href="/cards/card.css" />
+    <style>
+      body {
+        place-items: stretch;
+      }
+      .tile {
+        display: grid;
+        align-content: center;
+        gap: 14px;
+        padding: 26px 30px;
+        width: 440px;
+        height: 280px;
+      }
+      .tile .mark {
+        font-size: 24px;
+      }
+      .tile .mark svg {
+        width: 30px;
+        height: 30px;
+      }
+      .tile h1 {
+        font-size: 27px;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+      }
+      .tile .specimen {
+        font-size: 11px;
+        line-height: 1.6;
+        padding: 8px 12px 8px 30px;
+      }
+      .tile .specimen::before {
+        top: 12px;
+        left: 11px;
+        width: 9px;
+        height: 9px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M10.2 13.8 3.5 20.5"
+            stroke="#16201c"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <circle cx="14.5" cy="9.5" r="6.2" fill="#c8392a" />
+          <circle cx="12.6" cy="7.6" r="1.7" fill="#fff" opacity="0.55" /></svg
+        ><span>ReproDrop</span>
+      </div>
+      <h1>Bug reports with the<br /><span class="soft">evidence attached.</span></h1>
+      <div class="specimen"><b>RD-42</b><br /><span class="k">Obs.</span>POST /payments → 500</div>
+    </div>
+  </body>
+</html>

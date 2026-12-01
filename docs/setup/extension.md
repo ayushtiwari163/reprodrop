@@ -3,6 +3,23 @@
 The ReproDrop extension is a Chrome Manifest V3 extension. It works in Chrome, Edge, Brave and other
 Chromium browsers (version 116+).
 
+## Install from a release
+
+Releases from v0.1.1 on attach the extension as `reprodrop-extension-<version>.zip`.
+
+1. Download the zip from the [latest release](https://github.com/ayushtiwari163/reprodrop/releases/latest)
+   and check it against the `.sha256` file next to it: `shasum -a 256 reprodrop-extension-*.zip`.
+2. Unzip it into a folder you'll keep (Chrome loads it from there).
+3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose that
+   folder.
+4. The settings page opens. Enter:
+   - **ReproDrop URL**: your server, e.g. `http://localhost:3000` or `https://bugs.example.com`
+   - **API token**: create one in ReproDrop under **Settings → API tokens**
+5. Click **Test connection**. It shows the organization and user the token belongs to.
+
+To update, replace the folder's contents with the new release and click the reload icon on the
+extension's card. The extension isn't in the Chrome Web Store yet.
+
 ## Install from source
 
 ```bash
@@ -10,16 +27,13 @@ pnpm install
 pnpm --filter @reprodrop/extension build
 ```
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose `apps/extension/dist`.
-3. The settings page opens. Enter:
-   - **ReproDrop URL**: your server, e.g. `http://localhost:3000` or `https://bugs.example.com`
-   - **API token**: create one in ReproDrop under **Settings → API tokens**
-4. Click **Test connection**. It shows the organization and user the token belongs to.
+Then follow steps 3–5 above with `apps/extension/dist`.
 
-To distribute the extension inside a company, zip `apps/extension/dist` and publish it privately in
-the Chrome Web Store, or deploy it with your browser management policy. Pin the extension's ID in
-`EXTENSION_ALLOWED_ORIGINS` on the server.
+## Deploying to a team
+
+Publish the zip privately in the Chrome Web Store (unlisted or for your Google Workspace domain), or
+deploy it with your browser management policy. Then pin the extension's ID in
+`EXTENSION_ALLOWED_ORIGINS` on the server, e.g. `chrome-extension://abcdefghijklmnopabcdefghijklmnop`.
 
 ## Recording a bug
 

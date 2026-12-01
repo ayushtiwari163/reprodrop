@@ -1,0 +1,100 @@
+name: Release
+
+# Pushing a tag like v0.1.1 publishes:
+#   - a GitHub Release with the Chrome extension as a zip (load unpacked, or upload to the Web Store)
+#   - a multi-arch Docker image at ghcr.io/<owner>/reprodrop:<version> and :latest
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    name: Extension zip
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check the tag matches the package versions
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          EXT=$(node -p "require('./apps/extension/package.json').version")
+          API=$(node -p "require('./apps/api/package.json').version")
+          if [ "$TAG" != "$EXT" ] || [ "$TAG" != "$API" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match package versions (extension $EXT, api $API). Run node scripts/set-version.mjs $TAG first."
+            exit 1
+          fi
+      - run: pnpm --filter @reprodrop/extension build
+      - name: Refuse to ship a test or demo build
+        run: |
+          node -e '
+            const m = require("./apps/extension/dist/manifest.json");
+            const problems = [];
+            if (m.host_permissions) problems.push("host_permissions (e2e/demo builds only)");
+            if (m.web_accessible_resources) problems.push("web_accessible_resources (demo build only)");
+            if (m.version !== process.env.GITHUB_REF_NAME.slice(1)) problems.push(`version ${m.version}`);
+            if (problems.length) { console.error("Manifest must not contain: " + problems.join(", ")); process.exit(1); }
+          '
+      - name: Zip
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          cd apps/extension/dist
+          zip -r -X "$GITHUB_WORKSPACE/reprodrop-extension-$VERSION.zip" .
+          cd "$GITHUB_WORKSPACE"
+          sha256sum "reprodrop-extension-$VERSION.zip" > "reprodrop-extension-$VERSION.zip.sha256"
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" \
+            "reprodrop-extension-$VERSION.zip" "reprodrop-extension-$VERSION.zip.sha256" \
+            --title "ReproDrop $VERSION" \
+            --generate-notes \
+            --verify-tag
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/reprodrop
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+          labels: |
+            org.opencontainers.image.title=ReproDrop
+            org.opencontainers.image.licenses=Apache-2.0
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
