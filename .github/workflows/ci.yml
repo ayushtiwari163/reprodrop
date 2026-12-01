@@ -68,7 +68,15 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @reprodrop/e2e exec playwright install --with-deps chromium
+      # Ubuntu's package mirrors time out now and then; retry instead of failing the run.
+      - name: Install Chromium for Playwright
+        run: |
+          for attempt in 1 2 3; do
+            pnpm --filter @reprodrop/e2e exec playwright install --with-deps chromium && exit 0
+            echo "Attempt $attempt failed; retrying in 20 s"
+            sleep 20
+          done
+          exit 1
       - run: pnpm --filter @reprodrop/e2e build
       - run: pnpm --filter @reprodrop/e2e e2e
       - uses: actions/upload-artifact@v4

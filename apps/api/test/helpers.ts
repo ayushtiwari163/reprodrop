@@ -63,7 +63,7 @@ export async function resetDatabase(ctx: AppContext): Promise<void> {
   await ctx.db.execute(sql`
     truncate table audit_logs, share_links, jira_issues, oauth_states, integration_tokens, integrations,
       report_attachments, report_events, reports, projects, api_tokens, sessions, organization_members,
-      organizations, users restart identity cascade
+      organizations, users, attachment_blobs restart identity cascade
   `);
 }
 

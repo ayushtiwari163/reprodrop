@@ -26,6 +26,7 @@ replica behind a load balancer. With local disk storage, run a single replica wi
 3. **Database.** Use a managed Postgres (13+) or your own with backups and point-in-time recovery. Set
    `DATABASE_URL`, including `?sslmode=require` if your provider needs it.
 4. **Attachments.** Use object storage for durability and multiple replicas:
+
    ```env
    STORAGE_DRIVER=s3
    S3_BUCKET=reprodrop-attachments
@@ -34,8 +35,15 @@ replica behind a load balancer. With local disk storage, run a single replica wi
    S3_SECRET_ACCESS_KEY=…
    # S3_ENDPOINT=https://<account>.r2.cloudflarestorage.com   (R2, Garage, SeaweedFS, MinIO…)
    ```
+
    Keep the bucket private. Give the key only `s3:PutObject`, `s3:GetObject`, `s3:DeleteObject` on the
    bucket and `s3:ListBucket` for the health check.
+
+   On a host without a persistent disk, for example a free tier that wipes the filesystem on
+   restart, `STORAGE_DRIVER=postgres` keeps attachments in the database instead. It suits small
+   instances: every screenshot counts against the database size, so keep `MAX_UPLOAD_BYTES` and
+   retention modest. See [render.md](render.md).
+
 5. **Sign-ups.** After your team has joined, set `ALLOW_SIGNUP=false`. Admins add members from
    Settings → Members.
 6. **Extension origin.** Publish the extension privately and set

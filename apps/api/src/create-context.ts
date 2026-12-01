@@ -1,9 +1,10 @@
-import { createDatabase, type DatabaseHandle } from "@reprodrop/database";
+import { createDatabase, type Database, type DatabaseHandle } from "@reprodrop/database";
 import { HttpJiraClient, MockJira, type FetchLike } from "@reprodrop/jira";
 import type { AppConfig } from "./config";
 import type { AppContext } from "./context";
 import { TokenCipher } from "./lib/crypto";
 import { LocalStorage, type Storage } from "./storage";
+import { PostgresStorage } from "./storage/postgres";
 import { S3Storage } from "./storage/s3";
 
 export interface ContextOverrides {
@@ -13,7 +14,8 @@ export interface ContextOverrides {
   database?: DatabaseHandle;
 }
 
-export function createStorage(config: AppConfig): Storage {
+export function createStorage(config: AppConfig, db: Database): Storage {
+  if (config.STORAGE_DRIVER === "postgres") return new PostgresStorage(db);
   if (config.STORAGE_DRIVER === "s3") {
     return new S3Storage({
       bucket: config.S3_BUCKET!,
@@ -36,7 +38,7 @@ export function createContext(
   const ctx: AppContext = {
     config,
     db: database.db,
-    storage: overrides.storage ?? createStorage(config),
+    storage: overrides.storage ?? createStorage(config, database.db),
     cipher: new TokenCipher(config.encryptionKey, config.previousEncryptionKeys),
     jira: {
       createClient: (getAccessToken) => new HttpJiraClient({ getAccessToken, fetch: jiraFetch }),

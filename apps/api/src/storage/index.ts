@@ -5,7 +5,7 @@ import type { Readable } from "node:stream";
 
 /** Where attachment bytes live. Metadata always lives in Postgres. */
 export interface Storage {
-  readonly driver: "local" | "s3" | "memory";
+  readonly driver: "local" | "s3" | "postgres" | "memory";
   put(key: string, data: Buffer, contentType: string): Promise<void>;
   get(key: string): Promise<Readable>;
   delete(key: string): Promise<void>;
