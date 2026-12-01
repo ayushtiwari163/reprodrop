@@ -7,6 +7,13 @@ release process.
 
 ## [Unreleased]
 
+### Added
+
+- `STORAGE_DRIVER=postgres` keeps attachments in the database, for hosts without a persistent disk
+  such as free tiers that wipe the filesystem on restart.
+- Free hosting on Render and Neon: a `render.yaml` blueprint and a guide
+  (`docs/self-hosting/render.md`). On Render, `APP_URL` defaults to the service's public address.
+
 ## [0.1.2] - 2026-12-01
 
 ### Highlights

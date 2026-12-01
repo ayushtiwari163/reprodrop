@@ -20,6 +20,18 @@ describe("parseEnv", () => {
     expect(env.jiraMode).toBe("live");
   });
 
+  it("uses Render's public address when APP_URL isn't set", () => {
+    const { DATABASE_URL } = base;
+    const env = parseEnv({ DATABASE_URL, RENDER_EXTERNAL_URL: "https://reprodrop.onrender.com" });
+    expect(env.APP_URL).toBe("https://reprodrop.onrender.com");
+    const explicit = parseEnv({ ...base, RENDER_EXTERNAL_URL: "https://reprodrop.onrender.com" });
+    expect(explicit.APP_URL).toBe("http://localhost:3000");
+  });
+
+  it("accepts the postgres storage driver", () => {
+    expect(parseEnv({ ...base, STORAGE_DRIVER: "postgres" }).STORAGE_DRIVER).toBe("postgres");
+  });
+
   it("treats empty values as unset", () => {
     const env = parseEnv({ ...base, PORT: "", JIRA_CLIENT_ID: "" });
     expect(env.PORT).toBe(3000);
