@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in ReproDrop doesn't work as expected.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please don't include secrets, tokens or personal data.
+        Security issues belong in a private report (see SECURITY.md), not here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A ReproDrop report export (Markdown) is perfect here.
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Where is the problem?
+      options:
+        - Browser extension
+        - Dashboard
+        - API / server
+        - Jira integration
+        - Docker / self-hosting
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ReproDrop version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 142 on macOS 15.1
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run ReproDrop?
+      options:
+        - Docker Compose
+        - From source (pnpm dev)
+        - Other deployment
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Server logs or browser console output. Remove anything sensitive.
+      render: shell

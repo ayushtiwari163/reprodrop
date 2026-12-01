@@ -1,0 +1,37 @@
+{
+  "name": "reprodrop",
+  "private": true,
+  "description": "Catch bugs. Capture context. Ship fixes. Open-source browser bug reporting.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev --filter=@reprodrop/api --filter=@reprodrop/web",
+    "dev:extension": "pnpm --filter @reprodrop/extension dev",
+    "build": "turbo run build",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @reprodrop/e2e e2e:full",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @reprodrop/database db:generate",
+    "db:migrate": "pnpm --filter @reprodrop/database db:migrate",
+    "db:seed": "pnpm --filter @reprodrop/api db:seed",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.0",
+    "turbo": "^2.6.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

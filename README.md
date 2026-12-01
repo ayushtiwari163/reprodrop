@@ -1,0 +1,133 @@
+# ReproDrop
+
+**Catch bugs. Capture context. Ship fixes.**
+
+ReproDrop is an open-source browser extension and dashboard for bug reports that developers can act on.
+Instead of "the button doesn't work", a report arrives with steps to reproduce, screenshots, console
+errors, failed network requests, the browser environment, and, if you use Jira, a ready-made issue.
+
+It's self-hosted, runs without any paid service, and is built privacy-first: nothing is recorded until
+someone presses **Start recording** and agrees to a plain-language notice, and passwords, form values,
+cookies and auth headers are never captured.
+
+- **Chrome extension (Manifest V3).** Start, pause, resume and stop a recording, take screenshots,
+  review and edit everything before submitting.
+- **Dashboard.** Search and filter reports, see the timeline, screenshots, console errors and failed
+  requests, change status, export as Markdown or JSON, and share with expiring links.
+- **Jira Cloud.** OAuth 2.0 (3LO), project, issue type and priority defaults, and one-click or
+  automatic issue creation with screenshots attached. A built-in mock lets you try it without an
+  Atlassian account.
+- **Playwright draft (experimental).** Turns recorded interactions into an editable test draft. It's
+  clearly marked as unverified and is never executed.
+
+## Quick start (Docker)
+
+```bash
+git clone <repository-url> reprodrop
+cd reprodrop
+cp .env.example .env
+docker compose up --build
+```
+
+Open <http://localhost:3000>, create an account, then follow **Set up ReproDrop** on the dashboard.
+Secrets are generated on first start and stored in the `app-data` volume; see
+[docs/self-hosting/docker.md](docs/self-hosting/docker.md).
+
+Want sample data? Set `SEED_DEMO_DATA=true` in `.env` before starting, then sign in as
+`demo@reprodrop.dev` / `reprodrop-demo`. Don't enable demo data on a public server.
+
+## Install the extension
+
+```bash
+pnpm install
+pnpm --filter @reprodrop/extension build
+```
+
+Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select
+`apps/extension/dist`. In ReproDrop go to **Settings → API tokens**, create a token, and paste it with
+your server URL into the extension's settings. Details: [docs/setup/extension.md](docs/setup/extension.md).
+
+## Local development
+
+Requirements: Node 22+, pnpm 9 (`corepack enable`), Docker (for Postgres).
+
+```bash
+pnpm install
+cp .env.example .env
+docker compose up -d db          # Postgres on localhost:54329
+pnpm db:migrate
+pnpm db:seed                     # optional demo data
+pnpm dev                         # API on :3000, dashboard on :5173
+pnpm dev:extension               # rebuilds the extension on change
+```
+
+| Command          | What it does                                           |
+| ---------------- | ------------------------------------------------------ |
+| `pnpm lint`      | ESLint across the monorepo                             |
+| `pnpm typecheck` | TypeScript (strict) in every package                   |
+| `pnpm test`      | Unit and integration tests (needs Postgres, see below) |
+| `pnpm test:e2e`  | Playwright end-to-end tests with the real extension    |
+| `pnpm build`     | Production builds of the API, dashboard and extension  |
+| `pnpm format`    | Prettier                                               |
+
+Integration tests use the `reprodrop_test` database:
+`docker compose exec db createdb -U reprodrop reprodrop_test` (once). End-to-end tests create their own
+`reprodrop_e2e` database. See [docs/setup/local-development.md](docs/setup/local-development.md).
+
+## How it fits together
+
+```
+apps/
+  api/          Fastify server: REST API, auth, storage, Jira, serves the dashboard in production
+  web/          React dashboard (Vite)
+  extension/    Chrome MV3 extension: popup, review page, options, background worker, content scripts
+packages/
+  shared/       Zod schemas for the wire format, privacy sanitizers, step generation
+  capture-engine/  Recording state machine, sensitive-field detection, element descriptors
+  database/     Drizzle schema and migration runner (SQL migrations live in infra/migrations)
+  jira/         Jira Cloud REST v3 client, OAuth helpers, Atlassian Document Format builder, mock
+  playwright-generator/  Recorded events → Playwright draft
+  ui/           Design tokens and shared React components
+  config/       Environment validation
+e2e/            Playwright tests that drive the real extension against the real server
+infra/          Dockerfile and SQL migrations
+docs/           Architecture, setup, self-hosting and integration guides
+```
+
+Read [docs/architecture/overview.md](docs/architecture/overview.md) for the request flow and design
+decisions, and [docs/architecture/security.md](docs/architecture/security.md) for the privacy and
+security model.
+
+## Documentation
+
+- [Architecture overview](docs/architecture/overview.md)
+- [Security and privacy model](docs/architecture/security.md)
+- [Data model](docs/architecture/data-model.md)
+- [Local development](docs/setup/local-development.md)
+- [Configuration reference](docs/setup/configuration.md)
+- [Browser extension](docs/setup/extension.md)
+- [Self-hosting with Docker](docs/self-hosting/docker.md)
+- [Production deployment](docs/self-hosting/production.md)
+- [Jira Cloud integration](docs/integrations/jira.md)
+
+## Roadmap
+
+The MVP focuses on Chrome and Jira Cloud. The architecture leaves room for these next:
+
+- Linear and GitHub Issues integrations
+- Slack and Microsoft Teams notifications
+- Session replay
+- AI-assisted reproduction summaries (opt-in, never on by default)
+- Duplicate detection
+- Team analytics
+- Firefox and Safari extensions
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in
+[SECURITY.md](SECURITY.md).
+
+## License
+
+[Apache License 2.0](LICENSE)

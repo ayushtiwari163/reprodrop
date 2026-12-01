@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, typecheck and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: reprodrop
+          POSTGRES_PASSWORD: reprodrop
+          POSTGRES_DB: reprodrop_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U reprodrop" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://reprodrop:reprodrop@localhost:5432/reprodrop_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  e2e:
+    name: End-to-end (Playwright + extension)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: reprodrop
+          POSTGRES_PASSWORD: reprodrop
+          POSTGRES_DB: reprodrop
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U reprodrop" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      E2E_DATABASE_URL: postgres://reprodrop:reprodrop@localhost:5432/reprodrop_e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @reprodrop/e2e exec playwright install --with-deps chromium
+      - run: pnpm --filter @reprodrop/e2e build
+      - run: pnpm --filter @reprodrop/e2e e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          retention-days: 7
+
+  docker:
+    name: Docker image and compose smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack the way the README says
+        run: |
+          cp .env.example .env
+          docker compose up --build --detach --wait --wait-timeout 180
+      - name: Health check
+        run: curl --fail --silent http://localhost:3000/api/health
+      - name: Dashboard is served
+        run: curl --fail --silent http://localhost:3000/ | grep -q '<div id="root">'
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Stop
+        if: always()
+        run: docker compose down --volumes

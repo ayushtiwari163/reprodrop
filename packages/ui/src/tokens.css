@@ -1,0 +1,146 @@
+/*
+ * ReproDrop design tokens.
+ *
+ * Direction: an entomology specimen cabinet. Bug reports are specimens: pinned,
+ * labelled, catalogued. Archival-foam greys, formalin teal for actions, pin-head
+ * red for bugs and failures, and label-stock ivory used only on specimen labels.
+ *
+ * Type: Familjen Grotesk (display, used sparingly), Instrument Sans (interface),
+ * JetBrains Mono (data: URLs, timestamps, stack traces, report numbers).
+ */
+
+@import "@fontsource-variable/familjen-grotesk/wght.css";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+:root {
+  color-scheme: light;
+
+  --rd-bg: #eef1ef;
+  --rd-surface: #ffffff;
+  --rd-surface-2: #f6f8f7;
+  --rd-sunken: #e6eae8;
+  --rd-ink: #16201c;
+  --rd-ink-2: #3f4c46;
+  --rd-muted: #66746e;
+  --rd-line: #d7dedb;
+  --rd-line-strong: #b9c4bf;
+
+  --rd-accent: #0f6b5c;
+  --rd-accent-hover: #0b5a4d;
+  --rd-accent-ink: #ffffff;
+  --rd-accent-soft: #dceee9;
+
+  --rd-pin: #c8392a;
+  --rd-pin-soft: #fbe5e1;
+  --rd-amber: #a86a12;
+  --rd-amber-soft: #f8ecd4;
+  --rd-ok: #2f7a4f;
+  --rd-ok-soft: #dff0e5;
+  --rd-slate: #7a8580;
+  --rd-slate-soft: #e9edeb;
+
+  --rd-label: #fbf7e8;
+  --rd-label-ink: #2c2a20;
+  --rd-label-line: #d9d0b0;
+
+  --rd-focus: #0f6b5c;
+  --rd-shadow: 0 1px 2px rgb(22 32 28 / 0.06), 0 1px 1px rgb(22 32 28 / 0.04);
+  --rd-shadow-pop: 0 12px 32px -8px rgb(22 32 28 / 0.22), 0 2px 6px rgb(22 32 28 / 0.08);
+
+  --rd-font-display:
+    "Familjen Grotesk Variable", "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --rd-font-ui:
+    "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --rd-font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    monospace;
+
+  /* Type scale (1.2 minor third, anchored at 14px for a dense tool UI) */
+  --rd-text-xs: 0.75rem;
+  --rd-text-sm: 0.8125rem;
+  --rd-text-base: 0.875rem;
+  --rd-text-md: 1rem;
+  --rd-text-lg: 1.25rem;
+  --rd-text-xl: 1.625rem;
+  --rd-text-2xl: 2.25rem;
+  --rd-text-3xl: 3.5rem;
+
+  --rd-radius-sm: 4px;
+  --rd-radius: 6px;
+  --rd-radius-lg: 10px;
+
+  --rd-space-1: 4px;
+  --rd-space-2: 8px;
+  --rd-space-3: 12px;
+  --rd-space-4: 16px;
+  --rd-space-5: 24px;
+  --rd-space-6: 32px;
+  --rd-space-7: 48px;
+  --rd-space-8: 72px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --rd-bg: #0d1311;
+    --rd-surface: #141b18;
+    --rd-surface-2: #18211d;
+    --rd-sunken: #0a0f0d;
+    --rd-ink: #e2e9e5;
+    --rd-ink-2: #b6c3bd;
+    --rd-muted: #8b9a93;
+    --rd-line: #25302b;
+    --rd-line-strong: #36433d;
+    --rd-accent: #4cbea4;
+    --rd-accent-hover: #63cdb4;
+    --rd-accent-ink: #05211b;
+    --rd-accent-soft: #143029;
+    --rd-pin: #f0644f;
+    --rd-pin-soft: #3a1d18;
+    --rd-amber: #e3a74c;
+    --rd-amber-soft: #33270f;
+    --rd-ok: #6cc48e;
+    --rd-ok-soft: #15301f;
+    --rd-slate: #93a09a;
+    --rd-slate-soft: #1f2824;
+    --rd-label: #1f231c;
+    --rd-label-ink: #ece4c7;
+    --rd-label-line: #3d3a2a;
+    --rd-focus: #63cdb4;
+    --rd-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+    --rd-shadow-pop: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rd-bg: #0d1311;
+  --rd-surface: #141b18;
+  --rd-surface-2: #18211d;
+  --rd-sunken: #0a0f0d;
+  --rd-ink: #e2e9e5;
+  --rd-ink-2: #b6c3bd;
+  --rd-muted: #8b9a93;
+  --rd-line: #25302b;
+  --rd-line-strong: #36433d;
+  --rd-accent: #4cbea4;
+  --rd-accent-hover: #63cdb4;
+  --rd-accent-ink: #05211b;
+  --rd-accent-soft: #143029;
+  --rd-pin: #f0644f;
+  --rd-pin-soft: #3a1d18;
+  --rd-amber: #e3a74c;
+  --rd-amber-soft: #33270f;
+  --rd-ok: #6cc48e;
+  --rd-ok-soft: #15301f;
+  --rd-slate: #93a09a;
+  --rd-slate-soft: #1f2824;
+  --rd-label: #1f231c;
+  --rd-label-ink: #ece4c7;
+  --rd-label-line: #3d3a2a;
+  --rd-focus: #63cdb4;
+  --rd-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --rd-shadow-pop: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+}

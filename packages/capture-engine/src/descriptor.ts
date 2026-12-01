@@ -1,0 +1,263 @@
+import { LIMITS, sanitizeText, sanitizeUrl, type ElementDescriptor } from "@reprodrop/shared";
+
+/**
+ * Builds a safe, compact description of an element for the timeline and the
+ * Playwright generator. It never reads `.value`, never reads the text of form fields
+ * and only uses visible text for elements that act like buttons or links.
+ */
+
+const IMPLICIT_ROLES: Record<string, string> = {
+  button: "button",
+  a: "link",
+  select: "combobox",
+  textarea: "textbox",
+  summary: "button",
+  nav: "navigation",
+  img: "img",
+  h1: "heading",
+  h2: "heading",
+  h3: "heading",
+  option: "option",
+};
+
+const INPUT_ROLES: Record<string, string> = {
+  button: "button",
+  submit: "button",
+  reset: "button",
+  image: "button",
+  checkbox: "checkbox",
+  radio: "radio",
+  range: "slider",
+  number: "spinbutton",
+  search: "searchbox",
+};
+
+/** Roles whose visible text is a label (safe to record), as opposed to content. */
+const TEXT_LABELLED_ROLES = new Set([
+  "button",
+  "link",
+  "tab",
+  "menuitem",
+  "menuitemcheckbox",
+  "menuitemradio",
+  "option",
+  "switch",
+  "treeitem",
+  "heading",
+]);
+
+const ACTIONABLE_SELECTOR = [
+  "button",
+  "a[href]",
+  "input",
+  "select",
+  "textarea",
+  "summary",
+  "label",
+  "[role=button]",
+  "[role=link]",
+  "[role=tab]",
+  "[role=menuitem]",
+  "[role=menuitemcheckbox]",
+  "[role=menuitemradio]",
+  "[role=option]",
+  "[role=checkbox]",
+  "[role=radio]",
+  "[role=switch]",
+  "[role=treeitem]",
+  "[data-testid]",
+  "[data-test]",
+  "[data-cy]",
+].join(",");
+
+export function implicitRole(el: Element): string | undefined {
+  const explicit = el.getAttribute("role")?.trim().split(/\s+/)[0];
+  if (explicit) return explicit;
+  const tag = el.tagName.toLowerCase();
+  if (tag === "input") {
+    const type = (el.getAttribute("type") || "text").toLowerCase();
+    return INPUT_ROLES[type] ?? "textbox";
+  }
+  if (tag === "a" && !el.hasAttribute("href")) return undefined;
+  return IMPLICIT_ROLES[tag];
+}
+
+/** The nearest element the user meant to interact with (e.g. the button around an icon). */
+export function findActionableTarget(el: Element): Element {
+  return el.closest(ACTIONABLE_SELECTOR) ?? el;
+}
+
+function textOf(el: Element | null): string {
+  return (el?.textContent ?? "").replace(/\s+/g, " ").trim();
+}
+
+function clean(
+  value: string | null | undefined,
+  max: number = LIMITS.elementTextMax,
+): string | undefined {
+  if (!value) return undefined;
+  const out = sanitizeText(value, max);
+  return out || undefined;
+}
+
+/** Text from <label for>, a wrapping <label>, or aria-labelledby. Labels describe fields, they aren't user input. */
+export function labelFor(el: Element): string | undefined {
+  const doc = el.ownerDocument;
+  const labelledBy = el.getAttribute("aria-labelledby");
+  if (labelledBy) {
+    const text = labelledBy
+      .split(/\s+/)
+      .map((id) => textOf(doc.getElementById(id)))
+      .filter(Boolean)
+      .join(" ");
+    if (text) return text;
+  }
+  const id = el.getAttribute("id");
+  if (id) {
+    for (const label of Array.from(doc.querySelectorAll("label"))) {
+      if (label.htmlFor === id) return textOf(label);
+    }
+  }
+  const wrapping = el.closest("label");
+  if (wrapping) {
+    // Copy the label without its form controls so a <select>'s options don't leak in.
+    const copy = wrapping.cloneNode(true) as Element;
+    copy.querySelectorAll("input, select, textarea").forEach((n) => n.remove());
+    const text = textOf(copy);
+    if (text) return text;
+  }
+  return undefined;
+}
+
+/** A best-effort accessible name. Form fields only use labels/attributes, never their content. */
+export function accessibleName(el: Element, role: string | undefined): string | undefined {
+  const aria = el.getAttribute("aria-label");
+  if (aria?.trim()) return aria.trim();
+  const labelledBy = el.getAttribute("aria-labelledby");
+  if (labelledBy) {
+    const text = labelledBy
+      .split(/\s+/)
+      .map((id) => textOf(el.ownerDocument.getElementById(id)))
+      .filter(Boolean)
+      .join(" ");
+    if (text) return text;
+  }
+  const tag = el.tagName.toLowerCase();
+  if (tag === "img") return el.getAttribute("alt") ?? undefined;
+  if (tag === "input") {
+    const type = (el.getAttribute("type") || "text").toLowerCase();
+    // The visible text of a button-like input is its value attribute, which is a label, not user input.
+    if (type === "submit" || type === "button" || type === "reset") {
+      return el.getAttribute("value") ?? (type === "submit" ? "Submit" : undefined);
+    }
+    if (type === "image") return el.getAttribute("alt") ?? undefined;
+  }
+  if (role && TEXT_LABELLED_ROLES.has(role)) {
+    const text = textOf(el);
+    if (text) return text;
+    const img = el.querySelector("img[alt]");
+    if (img) return img.getAttribute("alt") ?? undefined;
+  }
+  return el.getAttribute("title") ?? undefined;
+}
+
+/** Ids like `:r3:`, `ember123`, `mui-4821` or UUIDs change between page loads. */
+export function looksAutoGenerated(id: string): boolean {
+  return (
+    /^:r[0-9a-z]+:$/i.test(id) ||
+    /^(?:ember|react|mui|radix|headlessui|ext-gen|yui|ng|vue|el|uid|id)[-_:]?[0-9a-f-]{2,}$/i.test(
+      id,
+    ) ||
+    /[0-9a-f]{8}-?[0-9a-f]{4}/i.test(id) ||
+    /\d{4,}/.test(id) ||
+    id.length > 60
+  );
+}
+
+/** CSS.escape is missing in some environments (jsdom), so this is a minimal equivalent. */
+export function cssEscape(value: string): string {
+  return value
+    .replace(/^-?\d/, (m) => `\\3${m.slice(-1)} `)
+    .replace(/[^a-zA-Z0-9_-]/g, (c) => `\\${c}`);
+}
+
+const TEST_ID_ATTRS = ["data-testid", "data-test", "data-cy", "data-test-id", "data-qa"] as const;
+
+function testIdOf(el: Element): string | undefined {
+  for (const name of TEST_ID_ATTRS) {
+    const value = el.getAttribute(name);
+    if (value?.trim()) return value.trim();
+  }
+  return undefined;
+}
+
+/**
+ * A short selector for the element: a stable id or test id when present, otherwise a
+ * path of tag names with :nth-of-type, anchored at the closest ancestor with a stable id.
+ */
+export function buildSelector(el: Element): string {
+  const parts: string[] = [];
+  let node: Element | null = el;
+  while (node && node.nodeType === 1 && parts.length < 6) {
+    const tag = node.tagName.toLowerCase();
+    if (tag === "html" || tag === "body") break;
+    const testId = testIdOf(node);
+    if (testId) {
+      parts.unshift(`[${testAttrName(node)}="${testId.replace(/"/g, '\\"')}"]`);
+      break;
+    }
+    const id = node.getAttribute("id");
+    if (id && !looksAutoGenerated(id)) {
+      parts.unshift(`#${cssEscape(id)}`);
+      break;
+    }
+    let part = tag;
+    const parent: Element | null = node.parentElement;
+    if (parent) {
+      const siblings = Array.from(parent.children).filter((c) => c.tagName === node!.tagName);
+      if (siblings.length > 1) part += `:nth-of-type(${siblings.indexOf(node) + 1})`;
+    }
+    parts.unshift(part);
+    node = parent;
+  }
+  const selector = parts.join(" > ");
+  return selector.length > LIMITS.selectorMax
+    ? selector.slice(selector.length - LIMITS.selectorMax)
+    : selector;
+}
+
+function testAttrName(el: Element): string {
+  return TEST_ID_ATTRS.find((name) => el.getAttribute(name)?.trim()) ?? "data-testid";
+}
+
+export function describeElementForCapture(el: Element): ElementDescriptor {
+  const tag = el.tagName.toLowerCase();
+  const role = implicitRole(el);
+  const descriptor: ElementDescriptor = { tag };
+  if (role) descriptor.role = role;
+
+  const name = clean(accessibleName(el, role));
+  if (name) descriptor.name = name;
+
+  const isField = tag === "input" || tag === "select" || tag === "textarea";
+  if (isField) {
+    const label = clean(labelFor(el));
+    if (label) descriptor.label = label;
+    const placeholder = clean(el.getAttribute("placeholder"));
+    if (placeholder) descriptor.placeholder = placeholder;
+  }
+  if (tag === "input")
+    descriptor.inputType = (el.getAttribute("type") || "text").toLowerCase().slice(0, 30);
+
+  const testId = clean(testIdOf(el), 100);
+  if (testId) descriptor.testId = testId;
+  const id = el.getAttribute("id");
+  if (id && !looksAutoGenerated(id)) descriptor.id = id.slice(0, 100);
+
+  if (tag === "a") {
+    const href = (el as HTMLAnchorElement).href;
+    if (href) descriptor.href = sanitizeUrl(href);
+  }
+  descriptor.selector = buildSelector(el);
+  return descriptor;
+}

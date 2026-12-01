@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/dist-e2e
+**/.turbo
+**/coverage
+**/test-results
+**/playwright-report
+.git
+.github
+.env
+.env.*
+!.env.example
+data
+docs
+*.log
+.DS_Store
