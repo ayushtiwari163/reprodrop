@@ -32,7 +32,7 @@ for (const path of PAGES) {
       await expect(page).toHaveTitle(/ReproDrop/);
       expect(await page.locator('meta[name="description"]').getAttribute("content")).toBeTruthy();
       expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(
-        /^https:\/\/ayushtiwari163\.github\.io\/reprodrop\//,
+        /^https:\/\/patchyard\.github\.io\/reprodrop\//,
       );
       expect(await page.locator('meta[property="og:image"]').getAttribute("content")).toMatch(
         /\/og\.png$/,
@@ -128,11 +128,11 @@ test.describe("home page", () => {
     }
     await expect(page.locator('[data-track="cta/github-hero"]')).toHaveAttribute(
       "href",
-      "https://github.com/ayushtiwari163/reprodrop",
+      "https://github.com/patchyard/reprodrop",
     );
     await expect(page.locator('[data-track="cta/extension-zip"]')).toHaveAttribute(
       "href",
-      /github\.com\/ayushtiwari163\/reprodrop\/releases/,
+      /github\.com\/patchyard\/reprodrop\/releases/,
     );
   });
 
@@ -231,7 +231,7 @@ test("unknown pages get the 404 page, which is not indexed", async ({ page, requ
 test("sitemap lists every page except the 404", async ({ request }) => {
   const sitemap = await (await request.get("sitemap-0.xml")).text();
   for (const path of PAGES)
-    expect(sitemap).toContain(`https://ayushtiwari163.github.io/reprodrop/${path}<`);
+    expect(sitemap).toContain(`https://patchyard.github.io/reprodrop/${path}<`);
   expect(sitemap).not.toContain("404");
   expect(await (await request.get("robots.txt")).text()).toContain("sitemap-index.xml");
 });

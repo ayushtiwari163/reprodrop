@@ -1,85 +1,85 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.328
+00:00:00.000 --> 00:00:04.303
 ReproDrop. Stop asking for steps to reproduce. Get the evidence in one report.
 
 2
-00:00:04.328 --> 00:00:10.656
+00:00:04.303 --> 00:00:10.613
 A customer tries to check out at Northwind Outfitters…
 
 3
-00:00:10.656 --> 00:00:14.265
+00:00:10.613 --> 00:00:14.223
 …and nothing happens. Support gets one message: “the pay button doesn’t work.”
 
 4
-00:00:14.265 --> 00:00:15.892
+00:00:14.223 --> 00:00:15.857
 Maya from support reproduces it with ReproDrop. It asks before recording anything.
 
 5
-00:00:15.892 --> 00:00:20.995
+00:00:15.857 --> 00:00:20.968
 It lists exactly what is captured, and what never is.
 
 6
-00:00:20.995 --> 00:00:24.834
+00:00:20.968 --> 00:00:24.821
 Pick a project and start recording.
 
 7
-00:00:24.834 --> 00:00:27.437
+00:00:24.821 --> 00:00:27.423
 A visible indicator stays on the page while recording.
 
 8
-00:00:27.437 --> 00:00:31.266
+00:00:27.423 --> 00:00:31.249
 Maya repeats the checkout. Card details and form values are never recorded.
 
 9
-00:00:31.266 --> 00:00:33.973
+00:00:31.249 --> 00:00:33.949
 Clicks, console errors and failed requests are captured as they happen.
 
 10
-00:00:33.973 --> 00:00:37.243
+00:00:33.949 --> 00:00:37.950
 Take a screenshot, then stop.
 
 11
-00:00:37.243 --> 00:00:44.441
+00:00:37.950 --> 00:00:45.196
 Everything is reviewed before it’s sent. Steps are written for you.
 
 12
-00:00:44.441 --> 00:00:51.679
+00:00:45.196 --> 00:00:52.438
 Edit the steps, delete any screenshot you don’t want to share.
 
 13
-00:00:51.679 --> 00:00:55.846
+00:00:52.438 --> 00:00:56.666
 Submit, and it lands in the team’s ReproDrop.
 
 14
-00:00:55.846 --> 00:00:58.447
+00:00:56.666 --> 00:00:59.268
 Developers get the evidence in one report.
 
 15
-00:00:58.447 --> 00:01:02.580
+00:00:59.268 --> 00:01:03.409
 Steps to reproduce, generated from what actually happened.
 
 16
-00:01:02.580 --> 00:01:07.212
+00:01:03.409 --> 00:01:08.056
 The failing request and the error behind it. Secrets in URLs are redacted.
 
 17
-00:01:07.212 --> 00:01:16.178
+00:01:08.056 --> 00:01:17.021
 Screenshots and a timeline of every click, navigation and error.
 
 18
-00:01:16.178 --> 00:01:19.788
+00:01:17.021 --> 00:01:20.621
 One click files a Jira issue, with screenshots attached.
 
 19
-00:01:19.788 --> 00:01:22.790
+00:01:20.621 --> 00:01:23.624
 This is ReproDrop’s built-in Jira mock. Real Jira Cloud connects over OAuth.
 
 20
-00:01:22.790 --> 00:01:31.247
+00:01:23.624 --> 00:01:32.073
 Summary, steps, environment, errors and a link back to the full report.
 
 21
-00:01:31.412 --> 00:01:37.415
-Run it on your own server. Open source, Apache-2.0, self-hosted, consent before recording. github.com/ayushtiwari163/reprodrop
+00:01:32.278 --> 00:01:38.281
+Run it on your own server. Open source, Apache-2.0, self-hosted, consent before recording. github.com/patchyard/reprodrop

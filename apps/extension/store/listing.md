@@ -31,14 +31,14 @@ PRIVATE BY DESIGN
 • Reports go only to the ReproDrop server you configure. No analytics, no advertising, no third parties.
 
 REQUIRES A REPRODROP SERVER
-ReproDrop is open source (Apache-2.0) and self-hosted. Run the server with Docker, create an API token in its settings, and paste the server address and token into the extension. Setup guide: https://github.com/ayushtiwari163/reprodrop
+ReproDrop is open source (Apache-2.0) and self-hosted. Run the server with Docker, create an API token in its settings, and paste the server address and token into the extension. Setup guide: https://github.com/patchyard/reprodrop
 
 Works in Chrome and other Chromium browsers (version 116 or later). Records the top-level page of the tab you choose.
 ```
 
-**Website:** https://github.com/ayushtiwari163/reprodrop
+**Website:** https://github.com/patchyard/reprodrop
 
-**Support:** https://github.com/ayushtiwari163/reprodrop/discussions/categories/q-a
+**Support:** https://github.com/patchyard/reprodrop/discussions/categories/q-a
 
 ## Privacy practices tab
 
@@ -79,7 +79,7 @@ Works in Chrome and other Chromium browsers (version 116 or later). Records the 
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
 **Privacy policy URL:**
-https://github.com/ayushtiwari163/reprodrop/blob/main/docs/legal/extension-privacy.md
+https://github.com/patchyard/reprodrop/blob/main/docs/legal/extension-privacy.md
 
 ## Images
 

@@ -3,7 +3,7 @@
 The quickest way to run ReproDrop: one application container and Postgres, no paid services.
 
 ```bash
-git clone https://github.com/ayushtiwari163/reprodrop.git
+git clone https://github.com/patchyard/reprodrop.git
 cd reprodrop
 cp .env.example .env
 docker compose up --build
@@ -43,11 +43,12 @@ All variables: [../setup/configuration.md](../setup/configuration.md).
 
 ## Use a published image
 
-From v0.1.1, every release publishes `ghcr.io/ayushtiwari163/reprodrop:<version>` (amd64 and
-arm64). To run it instead of building locally:
+From v0.1.2, every release publishes `ghcr.io/patchyard/reprodrop:<version>` (amd64 and
+arm64). v0.1.1 was published before the project moved to the Patchyard organization, so use
+v0.1.2 or later. To run it instead of building locally:
 
 ```bash
-echo "REPRODROP_IMAGE=ghcr.io/ayushtiwari163/reprodrop:0.1.1" >> .env
+echo "REPRODROP_IMAGE=ghcr.io/patchyard/reprodrop:0.1.2" >> .env
 docker compose pull web
 docker compose up -d
 ```
