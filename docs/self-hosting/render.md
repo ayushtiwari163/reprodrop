@@ -12,8 +12,9 @@ Postgres. Good for trying ReproDrop, a small team, or a demo. For anything you d
 - **Attachments live in the database.** The free service's disk is wiped on every restart, so
   [render.yaml](../../render.yaml) sets `STORAGE_DRIVER=postgres` and keeps screenshots in Postgres.
   Uploads are capped at 2 MB each (`MAX_UPLOAD_BYTES`).
-- **Neon's free plan holds 0.5 GB.** Reports are small, but screenshots add up. Keep the retention
-  period short (the **Privacy** page) and watch the size in Neon's dashboard.
+- **Neon's free plan has a small storage limit** (1 GB per project when this was written). Reports
+  are small, but screenshots add up. Keep the retention period short (the **Privacy** page) and
+  watch the size in Neon's dashboard.
 - **No backups or uptime guarantee** on either free plan.
 
 ## 1. Create the database (Neon)
