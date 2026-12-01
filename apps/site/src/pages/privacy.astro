@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import { EXTENSION_PRIVACY_URL, SECURITY_MODEL_URL } from "../lib/facts";
+import { GOATCOUNTER_CODE } from "../lib/site";
+---
+
+<Base
+  title="Privacy"
+  description="What this website measures, and where to find the privacy policy for the ReproDrop extension and server."
+  path="/privacy/"
+>
+  <section class="container section narrow prose-page">
+    <h1 class="page-title">Privacy</h1>
+    <p class="muted">Last updated 2026-12-01</p>
+
+    <h2>This website</h2>
+    {
+      GOATCOUNTER_CODE ? (
+        <>
+          <p>
+            This site counts visits with <a href="https://www.goatcounter.com/">GoatCounter</a>,
+            without cookies or any other storage in your browser. For each page view it records the
+            page address, the page title, the website you came from and your screen width; for some
+            links it records that the link was clicked. GoatCounter doesn't keep IP addresses or
+            build profiles.
+          </p>
+          <p>
+            Nothing is counted if your browser sends Do Not Track or Global Privacy Control. Counts
+            are used only to see which pages are useful.
+          </p>
+        </>
+      ) : (
+        <p>This site doesn't count visits, set cookies or store anything in your browser.</p>
+      )
+    }
+    <p>
+      The site is hosted on GitHub Pages; GitHub's own privacy statement applies to its servers.
+    </p>
+
+    <h2>The ReproDrop extension and server</h2>
+    <p>
+      ReproDrop itself sends nothing to this website, to the project or to any third party. Reports
+      go only to the ReproDrop server you run, and to your Jira site if you connect one.
+    </p>
+    <ul>
+      <li><a href={EXTENSION_PRIVACY_URL}>Extension privacy policy</a></li>
+      <li>
+        <a href={SECURITY_MODEL_URL}>Security and privacy model</a> (what is and isn't captured, encryption,
+        retention)
+      </li>
+    </ul>
+  </section>
+</Base>

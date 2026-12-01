@@ -151,6 +151,14 @@ try {
   await tile.goto(`${SHOP_URL}/cards/promo.html`);
   await shot(tile, "promo-small");
 
+  // Social sharing card for the website (Open Graph / Twitter), 1200×630.
+  const og = await context.newPage();
+  await og.setViewportSize({ width: 1200, height: 630 });
+  await og.goto(`${SHOP_URL}/cards/og.html`);
+  await og.evaluate(() => document.fonts.ready);
+  await sleep(300);
+  await og.screenshot({ path: path.join(ROOT, "media/og.png"), animations: "disabled" });
+
   console.info(
     `Saved store images to ${path.relative(ROOT, OUT)}: ${fs.readdirSync(OUT).join(", ")}`,
   );

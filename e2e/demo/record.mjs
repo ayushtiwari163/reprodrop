@@ -36,7 +36,7 @@ try {
   await stage.goto(`${SHOP_URL}/cards/title.html`);
   await stage.evaluate(() => document.fonts.ready);
   await recorder.attach(stage);
-  recorder.mark("ReproDrop. Stop asking users to reproduce bugs. Get the evidence in one report.");
+  recorder.mark("ReproDrop. Stop asking for steps to reproduce. Get the evidence in one report.");
   await sleep(4200);
 
   // ── 1. The bug, as a customer meets it ────────────────────────────────────
