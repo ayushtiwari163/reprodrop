@@ -4,6 +4,8 @@
 
 **Catch bugs. Capture context. Ship fixes.**
 
+[Website](https://ayushtiwari163.github.io/reprodrop/) · [Demo](https://ayushtiwari163.github.io/reprodrop/demo/) · [Releases](https://github.com/ayushtiwari163/reprodrop/releases)
+
 ReproDrop is an open-source browser extension and dashboard for bug reports that developers can act on.
 Instead of "the button doesn't work", a report arrives with steps to reproduce, screenshots, console
 errors, failed network requests, the browser environment, and, if you use Jira, a ready-made issue.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ReproDrop social card</title>
+    <link rel="stylesheet" href="/cards/card.css" />
+    <style>
+      body {
+        place-items: stretch;
+      }
+      .og {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        align-items: center;
+        gap: 48px;
+        padding: 64px 72px;
+        width: 1200px;
+        height: 630px;
+      }
+      .og .card {
+        width: auto;
+        gap: 24px;
+      }
+      .og h1 {
+        font-size: 52px;
+      }
+      .og .specimen {
+        font-size: 17px;
+        line-height: 1.75;
+        padding: 18px 26px 18px 48px;
+      }
+      .og .specimen::before {
+        top: 24px;
+        left: 18px;
+        width: 13px;
+        height: 13px;
+      }
+      .og .specimen .k {
+        width: 7ch;
+      }
+      .og .url {
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="og">
+      <div class="card">
+        <div class="mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M10.2 13.8 3.5 20.5"
+              stroke="#16201c"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <circle cx="14.5" cy="9.5" r="6.2" fill="#c8392a" />
+            <circle cx="12.6" cy="7.6" r="1.7" fill="#fff" opacity="0.55" /></svg
+          ><span>ReproDrop</span>
+        </div>
+        <h1>
+          Stop asking for steps to reproduce.<br /><span class="soft"
+            >Get the evidence in one report.</span
+          >
+        </h1>
+        <div class="url">Open source · self-hosted · github.com/ayushtiwari163/reprodrop</div>
+      </div>
+      <div class="specimen">
+        <b>RD-214</b><br />
+        <span class="k">Loc.</span>shop.example/checkout<br />
+        <span class="k">Coll.</span>Support · Chrome 142<br />
+        <span class="k">Obs.</span>POST /payments → 500<br />
+        <span class="k">Obs.</span>TypeError: clientSecret
+      </div>
+    </div>
+  </body>
+</html>

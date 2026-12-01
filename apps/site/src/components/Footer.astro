@@ -1,0 +1,51 @@
+---
+import { PinMark } from "@reprodrop/ui";
+import {
+  CONTACT_EMAIL,
+  DISCUSSIONS_URL,
+  DOCS_URL,
+  LICENSE_URL,
+  RELEASES_URL,
+  REPO_URL,
+  ROADMAP_URL,
+  SECURITY_URL,
+  VERSION,
+} from "../lib/facts";
+import { url } from "../lib/site";
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="wordmark" href={url("/")}>
+        <PinMark size={20} />
+        <span>ReproDrop</span>
+      </a>
+      <p>Open-source bug reporting with the evidence attached. Self-hosted. Apache-2.0.</p>
+      <p class="mono muted">v{VERSION}</p>
+    </div>
+    <nav aria-label="Project">
+      <h2>Project</h2>
+      <a href={REPO_URL} data-track="cta/github-footer">GitHub</a>
+      <a href={RELEASES_URL}>Releases</a>
+      <a href={DOCS_URL}>Documentation</a>
+      <a href={ROADMAP_URL}>Roadmap</a>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Community</h2>
+      <a href={DISCUSSIONS_URL} data-track="outbound/discussions">Discussions</a>
+      <a href={url("/hosted/")} data-track="cta/hosted-interest">Hosted version</a>
+      <a href={SECURITY_URL}>Report a vulnerability</a>
+      {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
+    </nav>
+    <nav aria-label="Legal">
+      <h2>Legal</h2>
+      <a href={url("/privacy/")}>Privacy</a>
+      <a href={LICENSE_URL}>License (Apache-2.0)</a>
+    </nav>
+  </div>
+  <p class="site-footer__fine">
+    Jira is a trademark of Atlassian. Chrome is a trademark of Google LLC. ReproDrop isn't
+    affiliated with either.
+  </p>
+</footer>

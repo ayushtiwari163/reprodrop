@@ -13,6 +13,7 @@ export default tseslint.config(
       "**/dist-demo/**",
       "**/coverage/**",
       "**/.turbo/**",
+      "**/.astro/**",
       "**/playwright-report/**",
       "**/test-results/**",
       "infra/migrations/**",
@@ -47,11 +48,21 @@ export default tseslint.config(
     },
   },
   {
+    // The marketing site's only client-side code.
+    files: ["apps/site/src/scripts/**/*.ts"],
+    languageOptions: { globals: { ...globals.browser } },
+  },
+  {
     files: ["apps/extension/**/*.{ts,tsx}", "packages/capture-engine/**/*.ts"],
     languageOptions: { globals: { ...globals.browser, ...globals.webextensions } },
   },
   {
-    files: ["**/*.test.{ts,tsx}", "e2e/**/*.ts", "**/scripts/**/*.{ts,js,mjs}"],
+    files: [
+      "**/*.test.{ts,tsx}",
+      "e2e/**/*.ts",
+      "apps/site/tests/**/*.ts",
+      "**/scripts/**/*.{ts,js,mjs}",
+    ],
     rules: { "no-console": "off" },
   },
   {

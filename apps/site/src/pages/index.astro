@@ -1,0 +1,578 @@
+---
+import { SpecimenLabel, specimenDate } from "@reprodrop/ui";
+import Base from "../layouts/Base.astro";
+import Lightbox from "../components/Lightbox.astro";
+import Shot from "../components/Shot.astro";
+import {
+  CAPTURED,
+  CLONE_COMMANDS,
+  CONTRIBUTING_URL,
+  CWS_URL,
+  DOCKER_IMAGE,
+  EXTENSION_DOC_URL,
+  GOOD_FIRST_ISSUES_URL,
+  JIRA_DOC_URL,
+  JIRA_LIVE_TEST_URL,
+  JIRA_STATUS,
+  NEVER_CAPTURED,
+  PRODUCTION_URL,
+  RELEASES_URL,
+  REPO_URL,
+  ROADMAP_URL,
+  SECURITY_MODEL_URL,
+  SELF_HOSTING_URL,
+  VERSION,
+} from "../lib/facts";
+import { url } from "../lib/site";
+import consent from "../assets/screenshots/extension-consent.webp";
+import recording from "../assets/screenshots/extension-recording.webp";
+import reviewSteps from "../assets/screenshots/detail-review-steps.webp";
+import reportsList from "../assets/screenshots/detail-reports-list.webp";
+import reportDetail from "../assets/screenshots/report-detail.webp";
+import draft from "../assets/screenshots/report-playwright-draft.webp";
+import jiraPreview from "../assets/screenshots/jira-issue-preview.webp";
+import jiraSettings from "../assets/screenshots/integrations-jira.webp";
+import dashboard from "../assets/screenshots/dashboard.webp";
+import reports from "../assets/screenshots/reports.webp";
+import dark from "../assets/screenshots/report-detail-dark.webp";
+import mobile from "../assets/screenshots/report-detail-mobile.webp";
+import share from "../assets/screenshots/share-link-public.webp";
+import privacySettings from "../assets/screenshots/privacy.webp";
+
+const today = specimenDate(new Date());
+const jiraLine = JIRA_STATUS.verified
+  ? `Verified against Jira Cloud${JIRA_STATUS.date ? ` on ${JIRA_STATUS.date}` : ""}.`
+  : "Tested against a simulated Atlassian server; not yet verified against a real Jira site. A built-in mock lets you try the whole flow without an Atlassian account.";
+
+const faqs: Array<{ q: string; a: string }> = [
+  {
+    q: "Is there a hosted version?",
+    a: "No. ReproDrop is self-hosted only: one container and Postgres on a server you control. If you'd use a hosted version, tell us on the hosted page.",
+  },
+  {
+    q: "Is the extension in the Chrome Web Store?",
+    a: CWS_URL
+      ? "Yes. Install it from the Chrome Web Store, then paste your server's address and an API token into its settings."
+      : "Not yet. Download the zip from the latest GitHub release and load it unpacked in Chrome. A store listing is on the roadmap.",
+  },
+  {
+    q: "Which browsers does it support?",
+    a: "Chrome and other Chromium browsers, version 116 or later. Firefox and Safari aren't supported yet.",
+  },
+  {
+    q: "Can our customers report bugs with it?",
+    a: "Each reporter needs a ReproDrop account and the extension, so it fits teams: QA, support, product managers and clients doing acceptance testing. It isn't a widget for anonymous website visitors.",
+  },
+  {
+    q: "Does ReproDrop send our data anywhere?",
+    a: "Reports go only to your ReproDrop server, and to your Jira site if you connect one. Nothing is sent to the project, to analytics services or to AI services.",
+  },
+  {
+    q: "Does it support Jira Server or Data Center?",
+    a: "No, Jira Cloud only. Issues are created through your own Atlassian OAuth app. Required custom fields aren't supported yet.",
+  },
+  {
+    q: "Does it record everything I do?",
+    a: "No. It records only the tab you chose, only after you press Start and accept a notice, and only the top-level page, not iframes. A badge and an on-page indicator show while it runs.",
+  },
+  {
+    q: "What does it cost?",
+    a: "Nothing. It's Apache-2.0 licensed with no paid edition. You pay for whatever server you run it on.",
+  },
+];
+---
+
+<Base
+  title="ReproDrop: bug reports with steps, screenshots and console errors"
+  description="Open-source, self-hosted bug reporting. A Chrome extension records the steps, screenshots, console errors and failed requests behind a bug, with consent, and files it to your dashboard or Jira."
+  path="/"
+>
+  <section class="hero">
+    <div class="hero__text">
+      <h1 class="hero__title">
+        Stop asking for steps to reproduce.
+        <span>Get the evidence in one report.</span>
+      </h1>
+      <p class="hero__lede">
+        ReproDrop is an open-source Chrome extension and self-hosted dashboard. Your QA, support and
+        product teammates record a bug once; developers get the steps, screenshots, console errors,
+        failed requests and the exact environment.
+      </p>
+      <div class="hero__cta">
+        <a
+          class="rd-btn rd-btn--primary rd-btn--lg"
+          href="#self-host"
+          data-track="cta/selfhost-hero">Self-host it</a
+        >
+        <a class="rd-btn rd-btn--lg" href={REPO_URL} data-track="cta/github-hero">View on GitHub</a>
+        <a class="hero__link" href="#demo" data-track="cta/demo-hero">Watch the 97-second demo</a>
+      </div>
+      <p class="hero__meta mono">v{VERSION} · Apache-2.0 · Chrome 116+ · Docker</p>
+    </div>
+
+    <figure class="exhibit" aria-label="Example: a vague message becomes a complete report">
+      <div class="exhibit__before">
+        <p class="exhibit__quote">“pay button doesnt work??”</p>
+        <p class="exhibit__source">Slack, 4:52 pm</p>
+      </div>
+      <div class="exhibit__after">
+        <SpecimenLabel
+          refLabel="RD-214"
+          rows={[
+            { key: "Loc.", value: "shop.example/checkout" },
+            { key: "Date", value: `${today} 16:51` },
+            { key: "Coll.", value: "Priya, support" },
+            { key: "Det.", value: "Chrome 142 · macOS 15.1 · 1440×900" },
+          ]}
+        />
+        <ol class="exhibit__steps">
+          <li>Open shop.example/cart</li>
+          <li>Click “Proceed to checkout”</li>
+          <li>Fill in the “Email” field</li>
+          <li>Click “Pay now”</li>
+        </ol>
+        <ul class="exhibit__evidence">
+          <li><span class="tag tag--warn">POST 500</span><code>/v2/payments/intent</code></li>
+          <li>
+            <span class="tag tag--error">TypeError</span><code
+              >Cannot read properties of undefined (reading 'clientSecret')</code
+            >
+          </li>
+        </ul>
+      </div>
+    </figure>
+  </section>
+
+  <section class="band" aria-labelledby="problem-title">
+    <div class="container split">
+      <div>
+        <h2 id="problem-title" class="section-title">The back-and-forth every bug starts with</h2>
+        <p class="lede">
+          A bug report arrives as one line. Then the questions start, and the person who saw the bug
+          has already moved on. ReproDrop answers them at the moment the bug happens.
+        </p>
+      </div>
+      <ul class="questions" aria-label="Questions a developer usually has to ask">
+        <li>Which page were you on?</li>
+        <li>Which browser, and what screen size?</li>
+        <li>What did you click before that?</li>
+        <li>Anything red in the console?</li>
+        <li>Did a request fail?</li>
+        <li>Can you send a screenshot?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="demo" class="container section" aria-labelledby="demo-title">
+    <h2 id="demo-title" class="section-title">See it on a real bug</h2>
+    <p class="lede">
+      A customer can't check out. Support reproduces it once with ReproDrop, and the developer gets
+      the failing request, the error behind it and the steps. Recorded from the real product; Jira
+      is shown in its built-in mock mode.
+    </p>
+    <div class="video">
+      <video
+        controls
+        preload="none"
+        playsinline
+        width="1280"
+        height="720"
+        poster={url("/media/reprodrop-demo-poster.webp")}
+        data-track="cta/demo-play"
+      >
+        <source src={url("/media/reprodrop-demo.mp4")} type="video/mp4" />
+        <track
+          kind="captions"
+          src={url("/media/reprodrop-demo.vtt")}
+          srclang="en"
+          label="English"
+          default
+        />
+      </video>
+    </div>
+    <p class="muted small">
+      Prefer to click through? <a href={url("/demo/")}>Step through the demo</a> with screenshots and
+      the full transcript.
+    </p>
+  </section>
+
+  <section id="how" class="container section" aria-labelledby="how-title">
+    <h2 id="how-title" class="section-title">How a report is made</h2>
+    <ol class="flow">
+      <li>
+        <Shot
+          src={consent}
+          alt="The ReproDrop popup's consent notice listing what is and isn't captured"
+          sizes="(max-width: 760px) 100vw, 300px"
+        />
+        <h3>Start, with consent</h3>
+        <p>
+          Open the extension on the page with the problem. It lists what it captures and asks before
+          recording anything.
+        </p>
+      </li>
+      <li>
+        <Shot
+          src={recording}
+          alt="The ReproDrop popup while recording, counting clicks, errors, failed requests and screenshots"
+          sizes="(max-width: 760px) 100vw, 300px"
+        />
+        <h3>Reproduce it once</h3>
+        <p>
+          Clicks, navigations, console errors and failed requests are counted as you go. A visible
+          indicator stays on the page.
+        </p>
+      </li>
+      <li>
+        <Shot
+          src={reviewSteps}
+          alt="Generated steps to reproduce on the review page, each one editable"
+          sizes="(max-width: 760px) 100vw, 300px"
+        />
+        <h3>Review before sending</h3>
+        <p>
+          Steps are written for you. Edit them, delete screenshots you don't want to share, add what
+          you expected.
+        </p>
+      </li>
+      <li>
+        <Shot
+          src={reportsList}
+          alt="The reports list with the new report at the top, its status and evidence counts"
+          sizes="(max-width: 760px) 100vw, 300px"
+        />
+        <h3>Submit</h3>
+        <p>The report lands in your team's dashboard, and in Jira if you've connected it.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band" aria-labelledby="anatomy-title">
+    <div class="container">
+      <h2 id="anatomy-title" class="section-title">What a developer receives</h2>
+      <div class="anatomy">
+        <Shot
+          src={reportDetail}
+          alt="A ReproDrop report with its specimen label, description, steps, Jira panel and console errors"
+          sizes="(max-width: 960px) 100vw, 720px"
+        />
+        <ul class="checklist">
+          <li>
+            <strong>Steps to reproduce,</strong> generated from what actually happened, editable
+          </li>
+          <li><strong>Console errors</strong> with stack traces, secrets redacted</li>
+          <li><strong>Failed requests:</strong> method, URL, status and timing</li>
+          <li><strong>Environment:</strong> browser, OS, viewport, language and time zone</li>
+          <li><strong>Screenshots</strong> and a timeline of every click, navigation and error</li>
+          <li>
+            <strong>Sharing:</strong> private by default; expiring read-only links; Markdown and JSON
+            export
+          </li>
+        </ul>
+      </div>
+      <div class="experimental">
+        <div>
+          <h3>Playwright test draft <span class="tag tag--warn">Experimental</span></h3>
+          <p>
+            ReproDrop can turn recorded interactions into a Playwright test you edit. It uses only
+            selectors it actually recorded, marks gaps as TODOs, never records input values, and is
+            never run for you. It's a starting point, not a verified test.
+          </p>
+        </div>
+        <Shot
+          src={draft}
+          alt="A generated Playwright test draft marked as not verified"
+          sizes="(max-width: 760px) 100vw, 520px"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="jira" class="container section" aria-labelledby="jira-title">
+    <h2 id="jira-title" class="section-title">Works with Jira Cloud</h2>
+    <div class="split">
+      <div>
+        <p class="lede">
+          Connect your own Atlassian app over OAuth 2.0, choose a default project, issue type and
+          priority, and file issues in one click or automatically for every report.
+        </p>
+        <h3 class="subhead">Each issue contains</h3>
+        <ul class="checklist">
+          <li>Summary, description, expected and actual result</li>
+          <li>Numbered steps to reproduce</li>
+          <li>Environment, console errors and failed requests</li>
+          <li>Screenshots as attachments, and a link back to the full report</li>
+        </ul>
+        <p class="status-line">
+          <span class="status-dot" data-verified={String(JIRA_STATUS.verified)}></span>{jiraLine}
+        </p>
+        <p class="muted small">
+          Jira Cloud only; required custom fields aren't supported yet; one issue per report.
+          <a href={JIRA_DOC_URL}>Setup guide</a>
+          {
+            !JIRA_STATUS.verified && (
+              <>
+                {" "}
+                · <a href={JIRA_LIVE_TEST_URL}>Verification checklist</a>
+              </>
+            )
+          }
+        </p>
+      </div>
+      <div class="stack">
+        <Shot
+          src={jiraPreview}
+          alt="Preview of the Jira issue payload rendered from Atlassian Document Format (mock mode)"
+          caption="The issue ReproDrop sends, shown in mock mode"
+          sizes="(max-width: 960px) 100vw, 560px"
+        />
+        <Shot
+          src={jiraSettings}
+          alt="Jira integration settings with project, issue type and priority defaults"
+          caption="Defaults for new issues"
+          sizes="(max-width: 960px) 100vw, 560px"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="band" aria-labelledby="privacy-title">
+    <div class="container">
+      <h2 id="privacy-title" class="section-title">Private by default</h2>
+      <p class="lede">
+        Recording starts only when someone presses Start and agrees to a plain-language notice.
+        Values are never read from inputs in the first place; redaction is a second line of defence,
+        in the browser and again on the server.
+      </p>
+      <div class="ledger">
+        <div>
+          <h3>Captured while recording</h3>
+          <ul class="ledger__list ledger__list--yes">
+            {CAPTURED.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>Never captured</h3>
+          <ul class="ledger__list ledger__list--no">
+            {NEVER_CAPTURED.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="muted small">
+        Reports stay on your server, private to your organization, deleted on the schedule you
+        choose. Read the
+        <a href={SECURITY_MODEL_URL}>security and privacy model</a> or audit the
+        <a href={`${REPO_URL}/blob/main/packages/capture-engine/src/sensitive.ts`}
+          >sensitive-field rules</a
+        > and
+        <a href={`${REPO_URL}/blob/main/packages/shared/src/sanitize.ts`}>sanitizers</a> yourself.
+      </p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" class="section-title">The dashboard</h2>
+    <div class="gallery">
+      <Shot
+        src={dashboard}
+        alt="Dashboard with reports by status, recent reports and activity"
+        caption="Dashboard"
+        sizes="(max-width: 760px) 100vw, 360px"
+      />
+      <Shot
+        src={reports}
+        alt="Reports list with search, status filter and evidence counts"
+        caption="Reports"
+        sizes="(max-width: 760px) 100vw, 360px"
+      />
+      <Shot
+        src={dark}
+        alt="A report in the dark theme"
+        caption="Dark theme"
+        sizes="(max-width: 760px) 100vw, 360px"
+      />
+      <Shot
+        src={share}
+        alt="A report opened from an expiring share link"
+        caption="Share links that expire"
+        sizes="(max-width: 760px) 100vw, 360px"
+      />
+      <Shot
+        src={privacySettings}
+        alt="Privacy settings: retention, sharing and excluded pages"
+        caption="Retention and excluded pages"
+        sizes="(max-width: 760px) 100vw, 360px"
+      />
+      <Shot
+        src={mobile}
+        alt="A report on a phone-sized screen"
+        caption="Works on a phone"
+        sizes="(max-width: 760px) 100vw, 360px"
+        class="shot--narrow"
+      />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="compare-title">
+    <div class="container">
+      <h2 id="compare-title" class="section-title">Compared with how bugs usually arrive</h2>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Capability</span></th>
+              <th scope="col">Chat message</th>
+              <th scope="col">Screen recording</th>
+              <th scope="col">Hand-written ticket</th>
+              <th scope="col">ReproDrop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              ><th scope="row">Steps to reproduce</th><td>Rarely</td><td>Watch and transcribe</td
+              ><td>If the reporter writes them</td><td>Generated, editable</td></tr
+            >
+            <tr
+              ><th scope="row">Console errors with stack</th><td>No</td><td>No</td><td
+                >Only if the reporter adds them</td
+              ><td>Yes</td></tr
+            >
+            <tr
+              ><th scope="row">Failed requests</th><td>No</td><td>No</td><td
+                >Only if the reporter adds them</td
+              ><td>Yes</td></tr
+            >
+            <tr
+              ><th scope="row">Browser and environment</th><td>Ask</td><td>Partly visible</td><td
+                >Often missing</td
+              ><td>Yes</td></tr
+            >
+            <tr
+              ><th scope="row">Form values kept private</th><td>Depends</td><td
+                >Visible on screen</td
+              ><td>Depends</td><td>Never captured</td></tr
+            >
+            <tr
+              ><th scope="row">Lands in Jira with screenshots</th><td>Manually</td><td>Manually</td
+              ><td>Manually</td><td>One click</td></tr
+            >
+            <tr
+              ><th scope="row">Runs on your server</th><td>—</td><td>—</td><td>—</td><td>Yes</td
+              ></tr
+            >
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">
+        ReproDrop isn't session replay or error monitoring: it records only what someone chose to
+        report.
+      </p>
+    </div>
+  </section>
+
+  <section id="self-host" class="container section" aria-labelledby="selfhost-title">
+    <h2 id="selfhost-title" class="section-title">Run it on your own server</h2>
+    <div class="split">
+      <div>
+        <p class="lede">
+          One container plus Postgres, no paid services. Reports and screenshots stay on your
+          server. Jira is optional and uses your own Atlassian app.
+        </p>
+        <ul class="checklist">
+          <li>Docker with Compose, or Node 22 and Postgres 13+</li>
+          <li>Published image for amd64 and arm64: <code>{DOCKER_IMAGE}:{VERSION}</code></li>
+          <li>
+            Extension: <a href={RELEASES_URL} data-track="cta/extension-zip">download the zip</a> from
+            the latest release and load it unpacked{
+              CWS_URL && (
+                <>
+                  , or{" "}
+                  <a href={CWS_URL} data-track="cta/extension-cws">
+                    install it from the Chrome Web Store
+                  </a>
+                </>
+              )
+            }
+          </li>
+        </ul>
+        <p class="muted small">
+          <a href={SELF_HOSTING_URL}>Docker guide</a> · <a href={PRODUCTION_URL}
+            >Production checklist</a
+          > ·
+          <a href={EXTENSION_DOC_URL}>Extension guide</a>
+        </p>
+      </div>
+      <div class="terminal">
+        <div class="terminal__bar">
+          <span>Quick start</span>
+          <button
+            class="rd-btn rd-btn--sm"
+            type="button"
+            data-copy="quickstart"
+            data-track="cta/selfhost-copy">Copy</button
+          >
+        </div>
+        <pre id="quickstart"><code>{CLONE_COMMANDS.join("\n")}</code></pre>
+        <p class="terminal__note">Then open http://localhost:3000 and create an account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="oss-title">
+    <div class="container split">
+      <div>
+        <h2 id="oss-title" class="section-title">Open source, all of it</h2>
+        <p class="lede">
+          Apache-2.0, with no paid edition and no closed parts. CI runs lint, type checks, unit and
+          integration tests, and end-to-end tests that drive the real extension.
+        </p>
+      </div>
+      <ul class="link-list">
+        <li><a href={REPO_URL} data-track="cta/github-oss">Source on GitHub</a></li>
+        <li><a href={CONTRIBUTING_URL}>Contributing guide</a></li>
+        <li><a href={GOOD_FIRST_ISSUES_URL}>Good first issues</a></li>
+        <li><a href={ROADMAP_URL}>Roadmap</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="section-title">Questions</h2>
+    <div class="faq">
+      {
+        faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>
+              {item.a}
+              {item.q === "Is there a hosted version?" && (
+                <>
+                  {" "}
+                  <a href={url("/hosted/")}>Hosted version</a>
+                </>
+              )}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="container">
+      <h2 id="closing-title">Get the evidence in one report.</h2>
+      <div class="hero__cta">
+        <a
+          class="rd-btn rd-btn--primary rd-btn--lg"
+          href="#self-host"
+          data-track="cta/selfhost-closing">Self-host it</a
+        >
+        <a class="rd-btn rd-btn--lg" href={REPO_URL} data-track="cta/github-closing"
+          >View on GitHub</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <Lightbox />
+</Base>
