@@ -1,6 +1,6 @@
 # Discussions guidelines
 
-[GitHub Discussions](https://github.com/ayushtiwari163/reprodrop/discussions) is where questions,
+[GitHub Discussions](https://github.com/patchyard/reprodrop/discussions) is where questions,
 ideas and show-and-tell live. Issues are for confirmed bugs and work that's ready to be done.
 
 ## Where to post
@@ -14,8 +14,8 @@ ideas and show-and-tell live. Issues are for confirmed bugs and work that's read
 | **Announcements** | Releases and project news (maintainer only).                         |
 | **General**       | Anything else about ReproDrop.                                       |
 
-Bugs go in [issues](https://github.com/ayushtiwari163/reprodrop/issues/new/choose); security
-problems go through [private reporting](https://github.com/ayushtiwari163/reprodrop/security/advisories/new),
+Bugs go in [issues](https://github.com/patchyard/reprodrop/issues/new/choose); security
+problems go through [private reporting](https://github.com/patchyard/reprodrop/security/advisories/new),
 never Discussions.
 
 ## Before you post

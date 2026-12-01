@@ -89,7 +89,7 @@ Use the imperative mood and explain why: `Redact JWTs in console messages`, not 
 Use the issue templates. For bugs, include your ReproDrop version, browser, how you run it (Docker or
 from source) and the steps to reproduce. A ReproDrop report export is very welcome.
 
-Questions and early ideas belong in [Discussions](https://github.com/ayushtiwari163/reprodrop/discussions)
+Questions and early ideas belong in [Discussions](https://github.com/patchyard/reprodrop/discussions)
 (see the [guidelines](docs/community/discussions.md)). The [roadmap](ROADMAP.md) shows what's planned.
 
 ## Proposing larger changes
@@ -101,9 +101,9 @@ labelled `privacy` always need that conversation first.
 
 ## Picking something to work on
 
-- [`good first issue`](https://github.com/ayushtiwari163/reprodrop/labels/good%20first%20issue):
+- [`good first issue`](https://github.com/patchyard/reprodrop/labels/good%20first%20issue):
   small, well-scoped, with pointers to the code.
-- [`help wanted`](https://github.com/ayushtiwari163/reprodrop/labels/help%20wanted): the maintainer
+- [`help wanted`](https://github.com/patchyard/reprodrop/labels/help%20wanted): the maintainer
   would welcome a pull request.
 - Comment on the issue before you start so work isn't duplicated.
 
