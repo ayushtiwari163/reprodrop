@@ -7,7 +7,7 @@ import { verifyResourceSignature } from "../lib/crypto";
 import { AppError, notFound } from "../lib/errors";
 import { resolveShareLink } from "../services/share";
 
-export const VERSION = "0.1.2";
+export const VERSION = "0.1.3";
 
 export async function publicRoutes(app: FastifyInstance, ctx: AppContext) {
   app.get("/health/live", async () => ({ status: "ok" }));

@@ -7,12 +7,29 @@ release process.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-01
+
+### Highlights
+
+- ReproDrop can now run for free on Render and Neon. Attachments can be stored in Postgres, so a
+  host that wipes its disk on restart no longer loses screenshots.
+
+### Changes to what's captured
+
+- None.
+
 ### Added
 
 - `STORAGE_DRIVER=postgres` keeps attachments in the database, for hosts without a persistent disk
   such as free tiers that wipe the filesystem on restart.
 - Free hosting on Render and Neon: a `render.yaml` blueprint and a guide
   (`docs/self-hosting/render.md`). On Render, `APP_URL` defaults to the service's public address.
+
+### Upgrade notes
+
+- One new migration (`0001_attachment_blobs`) adds an empty table. It runs automatically on start
+  (`MIGRATE_ON_START=true` in Docker). Existing storage settings are unchanged.
+- Docker: `REPRODROP_IMAGE=ghcr.io/patchyard/reprodrop:0.1.3`.
 
 ## [0.1.2] - 2026-12-01
 
@@ -99,7 +116,8 @@ release process.
   mock), experimental Playwright test drafts, Docker Compose self-hosting, and CI with unit,
   integration and end-to-end tests.
 
-[Unreleased]: https://github.com/patchyard/reprodrop/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/patchyard/reprodrop/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/patchyard/reprodrop/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/patchyard/reprodrop/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/patchyard/reprodrop/compare/c6ee57e...v0.1.1
 [0.1.0]: https://github.com/patchyard/reprodrop/commit/c6ee57e
