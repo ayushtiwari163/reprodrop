@@ -6,8 +6,6 @@ work that's ready to pick up becomes an issue.
 
 ## Now
 
-- **Extension releases.** Attach the extension zip to every GitHub Release (from v0.1.1).
-- **Published Docker image** on GitHub Container Registry, for amd64 and arm64.
 - **Chrome Web Store listing**, so the extension updates itself.
 - **Jira verified against a real Atlassian site**, following
   [docs/integrations/jira-live-test.md](docs/integrations/jira-live-test.md).
@@ -28,6 +26,11 @@ work that's ready to pick up becomes an issue.
 - Duplicate detection.
 - Team analytics.
 - Firefox support.
+
+## Done
+
+- Extension zip on every GitHub Release, and a published Docker image for amd64 and arm64
+  (v0.1.1). See [CHANGELOG.md](CHANGELOG.md).
 
 ## Not planned
 

@@ -7,18 +7,27 @@ release process.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-01
+
+### Highlights
+
+- The Chrome extension is now attached to every GitHub Release as a zip, and every release publishes
+  a Docker image, so you no longer need to build ReproDrop from source to run it.
+
 ### Changes to what's captured
 
 - None.
 
 ### Added
 
-- Release workflow: each version tag publishes the extension as a zip on a GitHub Release and a
-  multi-arch Docker image to `ghcr.io/ayushtiwari163/reprodrop`.
+- Release workflow: each version tag publishes `reprodrop-extension-<version>.zip` (with a SHA-256
+  checksum) on a GitHub Release and a multi-arch (amd64, arm64) image to
+  `ghcr.io/ayushtiwari163/reprodrop`.
 - `REPRODROP_IMAGE` in `docker-compose.yml` to run a published image instead of building locally.
 - Checklist for verifying Jira against a real Atlassian site (`docs/integrations/jira-live-test.md`).
-- Scripted demo video and screenshot tooling (`e2e/demo`).
-- Roadmap, changelog, release guide, label set and discussion templates.
+- Extension privacy policy and Chrome Web Store listing materials.
+- Scripted demo video, screenshot and store-image tooling (`e2e/demo`).
+- Roadmap, changelog, release guide, label set, and issue and discussion forms.
 
 ### Changed
 
@@ -30,6 +39,11 @@ release process.
 
 - Placeholder `git clone` links in the README, Docker guide and landing page.
 
+### Upgrade notes
+
+- No database migrations and no configuration changes. Optional: set `REPRODROP_IMAGE` to run the
+  published image.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
@@ -39,5 +53,6 @@ release process.
   mock), experimental Playwright test drafts, Docker Compose self-hosting, and CI with unit,
   integration and end-to-end tests.
 
-[Unreleased]: https://github.com/ayushtiwari163/reprodrop/compare/c6ee57e...HEAD
+[Unreleased]: https://github.com/ayushtiwari163/reprodrop/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/ayushtiwari163/reprodrop/compare/c6ee57e...v0.1.1
 [0.1.0]: https://github.com/ayushtiwari163/reprodrop/commit/c6ee57e
