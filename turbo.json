@@ -6,7 +6,8 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**"],
+      "env": ["SITE_URL", "BASE_PATH", "PUBLIC_GOATCOUNTER_CODE"]
     },
     "typecheck": {
       "dependsOn": [],

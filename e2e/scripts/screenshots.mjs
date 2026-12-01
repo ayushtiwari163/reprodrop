@@ -20,7 +20,7 @@ const shot = async (name) => {
 };
 
 await page.goto(`${base}/`);
-await shot("landing");
+await shot("instance-home");
 await page.goto(`${base}/login`);
 await shot("login");
 await page.getByLabel("Email").fill(process.env.DEMO_EMAIL ?? "demo@reprodrop.dev");

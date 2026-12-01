@@ -13,8 +13,8 @@ import { ApiError } from "./lib/api";
 import { RequireAuth } from "./lib/session";
 import { initTheme } from "./lib/theme";
 import { DashboardPage } from "./pages/Dashboard";
+import { InstanceHomePage } from "./pages/InstanceHome";
 import { IntegrationsPage } from "./pages/Integrations";
-import { LandingPage } from "./pages/Landing";
 import { LoginPage, SignupPage } from "./pages/Auth";
 import { MockJiraIssuePage } from "./pages/MockJiraIssue";
 import { NotFoundPage } from "./pages/NotFound";
@@ -37,7 +37,7 @@ const queryClient = new QueryClient({
 });
 
 const router = createBrowserRouter([
-  { path: "/", element: <LandingPage /> },
+  { path: "/", element: <InstanceHomePage /> },
   { path: "/login", element: <LoginPage /> },
   { path: "/signup", element: <SignupPage /> },
   { path: "/share/:token", element: <SharedReportPage /> },

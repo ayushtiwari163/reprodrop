@@ -154,7 +154,7 @@ try {
   await shot(page, "report-detail-mobile");
   await page.setViewportSize({ width: 1440, height: 900 });
 
-  // Public pages: share link (no session), landing and sign-in.
+  // Public pages: share link (no session), the instance home and sign-in.
   const reportId = reportUrl.split("/").pop();
   const share = await page.evaluate(
     async ({ reportId, csrf }) => {
@@ -181,8 +181,8 @@ try {
   await guest.getByRole("heading", { name: "Pay button does nothing at checkout" }).waitFor();
   await shot(guest, "share-link-public");
   await guest.goto(`${APP_URL}/`);
-  await shot(guest, "landing");
-  await shot(guest, "landing-full", { fullPage: true });
+  await guest.getByRole("heading", { name: "This is a ReproDrop server" }).waitFor();
+  await shot(guest, "instance-home");
   await guest.goto(`${APP_URL}/login`);
   await shot(guest, "sign-in");
   await anonymous.close();

@@ -12,7 +12,7 @@ function safeNext(next: string | null): string {
   return "/dashboard";
 }
 
-function AuthLayout({ children }: { children: React.ReactNode }) {
+export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="auth">
       <div className="auth__aside" aria-hidden="true">
