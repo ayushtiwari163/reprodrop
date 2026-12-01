@@ -38,7 +38,7 @@ export const envSchema = z
     ALLOW_SIGNUP: booleanString.default(true),
     WEB_DIST_DIR: optionalString,
 
-    STORAGE_DRIVER: z.enum(["local", "s3"]).default("local"),
+    STORAGE_DRIVER: z.enum(["local", "s3", "postgres"]).default("local"),
     STORAGE_LOCAL_DIR: optionalString,
     S3_ENDPOINT: optionalString,
     S3_REGION: z.string().default("us-east-1"),
@@ -138,6 +138,9 @@ export function parseEnv(source: Record<string, string | undefined>): ResolvedCo
   const cleaned = Object.fromEntries(
     Object.entries(source).filter(([, v]) => v !== undefined && v !== ""),
   );
+  // Render sets RENDER_EXTERNAL_URL to the service's public address; use it when APP_URL isn't set.
+  if (!cleaned.APP_URL && cleaned.RENDER_EXTERNAL_URL)
+    cleaned.APP_URL = cleaned.RENDER_EXTERNAL_URL;
   const result = envSchema.safeParse(cleaned);
   if (!result.success) {
     throw new ConfigError(
