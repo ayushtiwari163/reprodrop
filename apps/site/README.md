@@ -1,6 +1,6 @@
 # ReproDrop website
 
-The project site at <https://ayushtiwari163.github.io/reprodrop/>, built with Astro as static HTML.
+The project site at <https://patchyard.github.io/reprodrop/>, built with Astro as static HTML.
 It shares design tokens and components with the dashboard through `@reprodrop/ui`. No component
 hydrates; the only client-side code is `src/scripts/site.ts` (copy buttons, the screenshot lightbox,
 the demo walkthrough and optional visit counts).

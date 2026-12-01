@@ -1,7 +1,7 @@
 # Roadmap
 
 This is a direction, not a promise. ReproDrop has one maintainer, so dates aren't given. Ideas and
-votes are welcome in [Discussions → Ideas](https://github.com/ayushtiwari163/reprodrop/discussions/categories/ideas);
+votes are welcome in [Discussions → Ideas](https://github.com/patchyard/reprodrop/discussions/categories/ideas);
 work that's ready to pick up becomes an issue.
 
 ## Now

@@ -3,9 +3,9 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
-// The site is served from GitHub Pages at https://ayushtiwari163.github.io/reprodrop/ for now.
+// The site is served from GitHub Pages at https://patchyard.github.io/reprodrop/ for now.
 // Moving to a custom domain is a configuration change: set SITE_URL and BASE_PATH=/.
-const site = process.env.SITE_URL ?? "https://ayushtiwari163.github.io";
+const site = process.env.SITE_URL ?? "https://patchyard.github.io";
 const base = process.env.BASE_PATH ?? "/reprodrop";
 
 export default defineConfig({

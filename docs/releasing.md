@@ -5,7 +5,7 @@ then publishes:
 
 - a GitHub Release with `reprodrop-extension-<version>.zip` (and its SHA-256), built from
   `apps/extension` with the production manifest
-- a multi-arch Docker image: `ghcr.io/ayushtiwari163/reprodrop:<version>`, `:<major>.<minor>` and
+- a multi-arch Docker image: `ghcr.io/patchyard/reprodrop:<version>`, `:<major>.<minor>` and
   `:latest`
 
 The workflow refuses to publish when the tag doesn't match the package versions, or when the
@@ -44,7 +44,7 @@ Only the maintainer merges.
    CHANGELOG section (keep the generated contributor list at the end).
 8. Smoke-test the published artifacts:
    - load the zip unpacked in Chrome and run **Test connection** against a fresh server
-   - `REPRODROP_IMAGE=ghcr.io/ayushtiwari163/reprodrop:0.1.2 docker compose pull web && docker compose up -d`
+   - `REPRODROP_IMAGE=ghcr.io/patchyard/reprodrop:0.1.2 docker compose pull web && docker compose up -d`
 9. If the extension is listed in the Chrome Web Store, upload the same zip there.
 
 ## Release notes template

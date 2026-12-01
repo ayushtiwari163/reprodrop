@@ -7,7 +7,7 @@ Chromium browsers (version 116+).
 
 Releases from v0.1.1 on attach the extension as `reprodrop-extension-<version>.zip`.
 
-1. Download the zip from the [latest release](https://github.com/ayushtiwari163/reprodrop/releases/latest)
+1. Download the zip from the [latest release](https://github.com/patchyard/reprodrop/releases/latest)
    and check it against the `.sha256` file next to it: `shasum -a 256 reprodrop-extension-*.zip`.
 2. Unzip it into a folder you'll keep (Chrome loads it from there).
 3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose that

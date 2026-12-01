@@ -12,10 +12,10 @@ test("the server's home page says what it is and offers a way in", async ({ page
   );
   await expect(page.getByRole("link", { name: "Get the browser extension" })).toHaveAttribute(
     "href",
-    /github\.com\/ayushtiwari163\/reprodrop\/releases/,
+    /github\.com\/patchyard\/reprodrop\/releases/,
   );
   await expect(page.getByRole("link", { name: "About ReproDrop ↗" })).toHaveAttribute(
     "href",
-    "https://ayushtiwari163.github.io/reprodrop/",
+    "https://patchyard.github.io/reprodrop/",
   );
 });
