@@ -1,0 +1,47 @@
+name: Branch policy
+
+# Enforces the promotion flow (see CONTRIBUTING.md → Branches and pull requests):
+#   feature/* fix/* chore/* docs/* refactor/* test/*  →  develop  →  qa  →  main
+#   hotfix/*  →  main, then main is merged back into qa and develop
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-policy:
+    name: Branch policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source and target branches
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          case "$BASE" in
+            main)
+              [[ "$HEAD" == "qa" || "$HEAD" == hotfix/* ]] \
+                || fail "Pull requests into main must come from qa (a release) or hotfix/* (an urgent fix). Got '$HEAD'."
+              ;;
+            qa)
+              [[ "$HEAD" == "develop" || "$HEAD" == "main" ]] \
+                || fail "Pull requests into qa must come from develop (promotion) or main (back-merge after a hotfix). Got '$HEAD'."
+              ;;
+            develop)
+              if [[ "$FROM_FORK" == "true" ]]; then
+                echo "Pull request from a fork: any branch name is fine."
+              elif [[ "$HEAD" =~ ^(feature|fix|chore|docs|refactor|test)/[a-z0-9._-]+$ || "$HEAD" == "main" || "$HEAD" == "qa" ]]; then
+                echo "OK: $HEAD → develop"
+              else
+                fail "Branches merging into develop must be named feature/…, fix/…, chore/…, docs/…, refactor/… or test/… (lowercase). Got '$HEAD'."
+              fi
+              ;;
+            *)
+              echo "Target '$BASE' isn't a protected branch; no policy applies."
+              ;;
+          esac
+          echo "OK: $HEAD → $BASE"

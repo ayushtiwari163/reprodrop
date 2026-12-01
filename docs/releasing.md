@@ -14,29 +14,38 @@ the e2e and demo builds).
 
 ## Checklist
 
-1. `main` is green in CI.
+Releases move through the protected branches by pull request (see
+[CONTRIBUTING.md → Branches and pull requests](../CONTRIBUTING.md#branches-and-pull-requests)).
+Only the maintainer merges.
+
+1. `develop` is green in CI and contains everything for the release.
 2. Pick the version ([semver](https://semver.org/)): patch for fixes, minor for features or new
    captured data, major for breaking changes to the API, configuration or data model.
-3. Set it everywhere:
+3. On a branch from `develop` (`chore/release-0.1.2`), set the version everywhere and update the
+   changelog:
    ```bash
-   node scripts/set-version.mjs 0.1.1
+   node scripts/set-version.mjs 0.1.2
    ```
-4. Update [CHANGELOG.md](../CHANGELOG.md): move items from **Unreleased** into a new
-   `## [0.1.1] - YYYY-MM-DD` section, using the template below. The **Changes to what's captured**
-   section is mandatory, even if it says "None".
-5. Run `pnpm check && pnpm test:e2e`.
-6. Commit (`Release 0.1.1`), push, wait for CI.
-7. Tag and push the tag:
+   In [CHANGELOG.md](../CHANGELOG.md), move items from **Unreleased** into a new
+   `## [0.1.2] - YYYY-MM-DD` section using the template below. **Changes to what's captured** is
+   mandatory, even if it says "None". Run `pnpm check && pnpm test:e2e`, then open a pull request
+   into `develop` and merge it.
+4. Open a pull request **`develop` → `qa`** and merge it with a merge commit. Test the release
+   candidate on `qa` (Docker smoke test, extension zip from a local build, the
+   [Jira checklist](integrations/jira-live-test.md) when Jira changed).
+5. Open a pull request **`qa` → `main`** and merge it with a merge commit once CI passes.
+6. Tag the merge commit on `main` and push the tag:
    ```bash
-   git tag -a v0.1.1 -m "ReproDrop 0.1.1"
-   git push origin v0.1.1
+   git fetch origin && git switch main && git pull
+   git tag -a v0.1.2 -m "ReproDrop 0.1.2"
+   git push origin v0.1.2
    ```
-8. When the workflow finishes, edit the GitHub Release: replace the generated notes with the
+7. When the Release workflow finishes, edit the GitHub Release: replace the generated notes with the
    CHANGELOG section (keep the generated contributor list at the end).
-9. Smoke-test the published artifacts:
+8. Smoke-test the published artifacts:
    - load the zip unpacked in Chrome and run **Test connection** against a fresh server
-   - `REPRODROP_IMAGE=ghcr.io/ayushtiwari163/reprodrop:0.1.1 docker compose pull web && docker compose up -d`
-10. If the extension is listed in the Chrome Web Store, upload the same zip there.
+   - `REPRODROP_IMAGE=ghcr.io/ayushtiwari163/reprodrop:0.1.2 docker compose pull web && docker compose up -d`
+9. If the extension is listed in the Chrome Web Store, upload the same zip there.
 
 ## Release notes template
 
@@ -73,5 +82,10 @@ the e2e and demo builds).
 
 ## Hotfixes
 
-Fix on `main`, then follow the checklist with a patch version. There are no long-lived release
-branches.
+For an urgent fix to a released version:
+
+1. Branch from `main` as `hotfix/<what>`, fix it, bump the patch version and add a changelog entry
+   on that branch.
+2. Open a pull request into `main`, merge it, tag it and release as in steps 6–9 above.
+3. Merge `main` back into `qa` and into `develop` with pull requests, so the fix isn't lost on the
+   next release.

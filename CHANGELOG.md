@@ -7,6 +7,11 @@ release process.
 
 ## [Unreleased]
 
+### Changed
+
+- Protected `main`, `qa` and `develop` branches with a pull-request-only promotion flow
+  (develop → qa → main) enforced by a Branch policy check. See CONTRIBUTING.md.
+
 ## [0.1.1] - 2026-12-01
 
 ### Highlights
