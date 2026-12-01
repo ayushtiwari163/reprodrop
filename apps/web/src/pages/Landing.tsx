@@ -175,7 +175,7 @@ export function LandingPage() {
             </p>
           </div>
           <pre className="rd-code landing__code">
-            <code>{`git clone <repository-url> reprodrop
+            <code>{`git clone https://github.com/ayushtiwari163/reprodrop.git
 cd reprodrop
 cp .env.example .env
 docker compose up --build

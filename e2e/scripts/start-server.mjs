@@ -49,7 +49,7 @@ const child = spawn(process.execPath, [server], {
     NODE_ENV: "production",
     HOST: "127.0.0.1",
     PORT: port,
-    APP_URL: `http://127.0.0.1:${port}`,
+    APP_URL: process.env.E2E_APP_URL ?? `http://127.0.0.1:${port}`,
     DATABASE_URL: databaseUrl.toString(),
     DATA_DIR: dataDir,
     WEB_DIST_DIR: web,

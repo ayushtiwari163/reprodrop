@@ -8,7 +8,10 @@
     "build": "pnpm --filter @reprodrop/api build && pnpm --filter @reprodrop/web build && pnpm --filter @reprodrop/extension build:e2e",
     "e2e": "playwright test",
     "e2e:full": "pnpm run build && playwright test",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "demo:build": "pnpm run build && pnpm --filter @reprodrop/extension build:demo",
+    "demo:video": "node demo/record.mjs",
+    "demo:screenshots": "node demo/screenshots.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1",

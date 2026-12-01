@@ -135,5 +135,6 @@ were checked against Atlassian's OAuth 2.0 (3LO) documentation and the Jira REST
 - Jira Cloud only (not Data Center or Server).
 - Required custom fields aren't supported yet.
 - One linked issue per report.
-- The live OAuth flow is covered by automated tests against a simulated Atlassian server. Test it with
-  your own Atlassian app before relying on it in production.
+- The live OAuth flow is covered by automated tests against a simulated Atlassian server, but has not
+  yet been verified against a real Jira Cloud site. Run the
+  [real-site checklist](jira-live-test.md) with your own Atlassian app before relying on it.

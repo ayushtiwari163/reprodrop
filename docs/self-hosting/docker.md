@@ -3,7 +3,7 @@
 The quickest way to run ReproDrop: one application container and Postgres, no paid services.
 
 ```bash
-git clone <repository-url> reprodrop
+git clone https://github.com/ayushtiwari163/reprodrop.git
 cd reprodrop
 cp .env.example .env
 docker compose up --build

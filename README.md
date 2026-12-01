@@ -1,5 +1,7 @@
 # ReproDrop
 
+[![CI](https://github.com/ayushtiwari163/reprodrop/actions/workflows/ci.yml/badge.svg)](https://github.com/ayushtiwari163/reprodrop/actions/workflows/ci.yml)
+
 **Catch bugs. Capture context. Ship fixes.**
 
 ReproDrop is an open-source browser extension and dashboard for bug reports that developers can act on.
@@ -20,10 +22,24 @@ cookies and auth headers are never captured.
 - **Playwright draft (experimental).** Turns recorded interactions into an editable test draft. It's
   clearly marked as unverified and is never executed.
 
+## Project status
+
+ReproDrop is at **v0.1**, maintained by one person. What that means in practice:
+
+| Area              | Status                                                                                                                                                                                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dashboard and API | Working; covered by unit, integration and end-to-end tests in CI                                                                                                                                                                                           |
+| Chrome extension  | Working in Chromium 116+. Not in the Chrome Web Store yet: build it from source and load it unpacked                                                                                                                                                       |
+| Jira Cloud        | OAuth 2.0 (3LO) and issue creation are tested against a simulated Atlassian server, not yet against a real Jira site. The built-in mock works without an Atlassian account. See [docs/integrations/jira-live-test.md](docs/integrations/jira-live-test.md) |
+| Hosted version    | None. ReproDrop is self-hosted only                                                                                                                                                                                                                        |
+| Docker image      | Built locally with `docker compose up --build`; no published image yet                                                                                                                                                                                     |
+
+Feedback and bug reports are welcome in [issues](https://github.com/ayushtiwari163/reprodrop/issues).
+
 ## Quick start (Docker)
 
 ```bash
-git clone <repository-url> reprodrop
+git clone https://github.com/ayushtiwari163/reprodrop.git
 cd reprodrop
 cp .env.example .env
 docker compose up --build
@@ -109,6 +125,7 @@ security model.
 - [Self-hosting with Docker](docs/self-hosting/docker.md)
 - [Production deployment](docs/self-hosting/production.md)
 - [Jira Cloud integration](docs/integrations/jira.md)
+- [Verifying Jira against a real site](docs/integrations/jira-live-test.md)
 
 ## Roadmap
 

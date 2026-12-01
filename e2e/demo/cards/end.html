@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ReproDrop</title>
+    <link rel="stylesheet" href="/cards/card.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="mark fade">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M10.2 13.8 3.5 20.5"
+            stroke="#16201c"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <circle cx="14.5" cy="9.5" r="6.2" fill="#c8392a" />
+          <circle cx="12.6" cy="7.6" r="1.7" fill="#fff" opacity="0.55" /></svg
+        ><span>ReproDrop</span>
+      </div>
+      <h1 class="fade d1">Run it on your own server.</h1>
+      <div class="facts fade d2">
+        <span>Open source · Apache-2.0</span><span>Self-hosted</span
+        ><span>Consent before recording</span><span>Jira Cloud, optional</span>
+      </div>
+      <pre class="fade d2"><span class="c"># one container plus Postgres</span>
+git clone https://github.com/ayushtiwari163/reprodrop
+cd reprodrop && cp .env.example .env
+docker compose up --build</pre>
+      <div class="url fade d3">github.com/ayushtiwari163/reprodrop</div>
+    </div>
+  </body>
+</html>

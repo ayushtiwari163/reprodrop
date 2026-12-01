@@ -153,7 +153,8 @@ test("record a bug with the extension, review it in the dashboard and file a Jir
 
     await dashboard.goto(reportUrl);
     await dashboard.getByRole("button", { name: "Create Jira issue" }).click();
-    const issueLink = dashboard.getByRole("link", { name: /WEB-1/ });
+    // The mock keeps numbering for the life of the server, so the key is WEB-<n>.
+    const issueLink = dashboard.getByRole("link", { name: /WEB-\d+/ });
     await expect(issueLink).toBeVisible();
 
     await dashboard.goto(new URL((await issueLink.getAttribute("href"))!).pathname);

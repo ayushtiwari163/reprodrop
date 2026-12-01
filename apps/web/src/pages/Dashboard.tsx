@@ -75,7 +75,14 @@ function StatusStrip({ totals }: { totals: DashboardSummary["totals"] }) {
 }
 
 function GettingStarted({ hasJira }: { hasJira: boolean }) {
-  const steps: Array<{ done: boolean; title: string; body: string; to?: string; cta?: string }> = [
+  const steps: Array<{
+    done: boolean;
+    title: string;
+    body: string;
+    to?: string;
+    href?: string;
+    cta?: string;
+  }> = [
     {
       done: false,
       title: "Create an API token",
@@ -85,8 +92,10 @@ function GettingStarted({ hasJira }: { hasJira: boolean }) {
     },
     {
       done: false,
-      title: "Load the browser extension",
-      body: "Run pnpm --filter @reprodrop/extension build, load apps/extension/dist unpacked in chrome://extensions, then paste the token in its settings. See docs/setup/extension.md.",
+      title: "Install the browser extension",
+      body: "Load it in Chrome, then paste your server URL and token in its settings.",
+      href: "https://github.com/ayushtiwari163/reprodrop/blob/main/docs/setup/extension.md",
+      cta: "Install guide",
     },
     {
       done: false,
@@ -113,10 +122,14 @@ function GettingStarted({ hasJira }: { hasJira: boolean }) {
               <p className="steps-list__title">{step.title}</p>
               <p className="steps-list__body">{step.body}</p>
             </div>
-            {step.to && !step.done ? (
+            {step.done ? null : step.to ? (
               <Link className="rd-btn rd-btn--sm" to={step.to}>
                 {step.cta}
               </Link>
+            ) : step.href ? (
+              <a className="rd-btn rd-btn--sm" href={step.href} target="_blank" rel="noreferrer">
+                {step.cta}
+              </a>
             ) : null}
           </li>
         ))}

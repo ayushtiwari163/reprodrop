@@ -8,10 +8,19 @@ import { crc32, deflateSync } from "node:zlib";
 import { build, context } from "esbuild";
 
 const root = path.resolve(import.meta.dirname, "..");
-const dist = path.join(root, process.argv.includes("--e2e") ? "dist-e2e" : "dist");
+const dist = path.join(
+  root,
+  process.argv.includes("--e2e")
+    ? "dist-e2e"
+    : process.argv.includes("--demo")
+      ? "dist-demo"
+      : "dist",
+);
 const args = new Set(process.argv.slice(2));
 const watch = args.has("--watch");
 const e2e = args.has("--e2e");
+// Demo recordings only: like e2e, plus the popup can be shown in an iframe on localhost pages.
+const demo = args.has("--demo");
 const pkg = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
 
 const ICON_SIZES = [16, 32, 48, 128];
@@ -34,11 +43,22 @@ function manifest() {
     permissions: ["storage", "scripting", "activeTab", "webNavigation"],
     // Access is requested per site, from the popup, when someone starts recording there.
     optional_host_permissions: ["<all_urls>"],
-    ...(e2e
+    ...(e2e || demo
       ? {
           // Test builds only. Playwright can't click Chrome's permission prompt, and
           // captureVisibleTab needs <all_urls> when the popup isn't opened from the toolbar.
           host_permissions: ["http://127.0.0.1/*", "http://localhost/*", "<all_urls>"],
+        }
+      : {}),
+    ...(demo
+      ? {
+          // Demo recordings only: lets a scripted video show the real popup over a localhost page.
+          web_accessible_resources: [
+            {
+              resources: ["popup.html", "*.js", "*.css", "chunks/*", "assets/*", "icons/*"],
+              matches: ["http://127.0.0.1/*", "http://localhost/*", "http://*.test/*"],
+            },
+          ],
         }
       : {}),
   };
@@ -233,6 +253,6 @@ if (watch) {
 } else {
   await Promise.all(builds.map((options) => build(options)));
   console.info(
-    `Built ReproDrop extension ${pkg.version}${e2e ? " (e2e)" : ""} → ${path.relative(process.cwd(), dist) || dist}`,
+    `Built ReproDrop extension ${pkg.version}${e2e ? " (e2e)" : demo ? " (demo)" : ""} → ${path.relative(process.cwd(), dist) || dist}`,
   );
 }

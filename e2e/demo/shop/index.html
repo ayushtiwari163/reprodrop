@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout · Northwind Outfitters</title>
+    <!-- A fictional store used only for ReproDrop demos. The checkout has a real bug. -->
+    <style>
+      :root {
+        --ink: #1d1f24;
+        --muted: #6b7079;
+        --line: #e4e6ea;
+        --bg: #f7f7f5;
+        --brand: #2b4c7e;
+        --accent: #d9822b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        font-size: 15px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 48px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--brand);
+        text-transform: uppercase;
+        font-size: 15px;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .steps {
+        display: flex;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .steps b {
+        color: var(--ink);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+        gap: 40px;
+        max-width: 1080px;
+        margin: 18px auto;
+        padding: 0 32px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 12px;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 14px 0 4px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 22px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 7px 0 4px;
+      }
+      input {
+        width: 100%;
+        height: 34px;
+        padding: 0 12px;
+        border: 1px solid #cfd3d9;
+        border-radius: 8px;
+        font: inherit;
+        background: #fff;
+      }
+      input:focus {
+        outline: 2px solid #9db6dc;
+        border-color: var(--brand);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .row3 {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 12px;
+      }
+      button.pay {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        height: 44px;
+        margin-top: 14px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--brand);
+        color: #fff;
+        font: inherit;
+        font-weight: 650;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      button.pay[disabled] {
+        opacity: 0.75;
+        cursor: progress;
+      }
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #fff;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+      button[disabled] .spinner {
+        display: inline-block;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .item {
+        display: grid;
+        grid-template-columns: 56px 1fr auto;
+        gap: 14px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #d7dde8, #b9c4d6);
+      }
+      .thumb.socks {
+        background: linear-gradient(135deg, #ead9c6, #d9b991);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .totals {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .totals div {
+        display: flex;
+        justify-content: space-between;
+      }
+      .total {
+        font-weight: 700;
+        font-size: 17px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+      }
+      .secure {
+        margin: 8px 0 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Northwind <span>Outfitters</span></div>
+      <nav class="steps" aria-label="Checkout steps">
+        <span>Cart</span><b>Checkout</b><span>Confirmation</span>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <h1>Checkout</h1>
+        <form class="card" id="checkout" onsubmit="return false;">
+          <h2 style="margin-top: 0">Contact</h2>
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" />
+          <h2>Shipping</h2>
+          <div class="row">
+            <div>
+              <label for="first">First name</label><input id="first" autocomplete="given-name" />
+            </div>
+            <div>
+              <label for="last">Last name</label><input id="last" autocomplete="family-name" />
+            </div>
+          </div>
+          <label for="address">Address</label>
+          <input id="address" autocomplete="street-address" />
+          <h2>Payment</h2>
+          <label for="card">Card number</label>
+          <input id="card" autocomplete="cc-number" inputmode="numeric" />
+          <div class="row3">
+            <div>
+              <label for="name-on-card">Name on card</label
+              ><input id="name-on-card" autocomplete="cc-name" />
+            </div>
+            <div>
+              <label for="exp">Expiry</label
+              ><input id="exp" autocomplete="cc-exp" placeholder="MM / YY" />
+            </div>
+            <div><label for="cvc">CVC</label><input id="cvc" autocomplete="cc-csc" /></div>
+          </div>
+          <button type="button" class="pay" id="pay">
+            <span class="spinner" aria-hidden="true"></span><span>Pay $159.00</span>
+          </button>
+          <p class="secure">Payments are processed securely.</p>
+        </form>
+      </section>
+      <aside>
+        <div class="card">
+          <h2 style="margin-top: 0">Order summary</h2>
+          <div class="item">
+            <div class="thumb"></div>
+            <div>
+              Trail Runner 2
+              <div class="muted">Size 42 · Slate</div>
+            </div>
+            <div>$129.00</div>
+          </div>
+          <div class="item">
+            <div class="thumb socks"></div>
+            <div>
+              Merino hiking socks
+              <div class="muted">2 pairs</div>
+            </div>
+            <div>$18.00</div>
+          </div>
+          <div class="totals">
+            <div><span class="muted">Subtotal</span><span>$147.00</span></div>
+            <div><span class="muted">Shipping</span><span>$12.00</span></div>
+            <div class="total"><span>Total</span><span>$159.00</span></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <script>
+      // The bug: the payment API returns 500, the client reads a property of an
+      // undefined response, and the button silently resets. Nothing tells the customer.
+      const pay = document.getElementById("pay");
+      pay.addEventListener("click", async () => {
+        pay.disabled = true;
+        try {
+          const response = await fetch("/api/v2/payments/intent?session_id=cs_live_51Hx9a2Kd8", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer northwind-demo-token-not-a-secret",
+            },
+            body: JSON.stringify({ amount: 15900, currency: "usd" }),
+          });
+          const intent = response.ok ? await response.json() : undefined;
+          await new Promise((r) => setTimeout(r, 700));
+          console.error("Payment intent failed", response.status);
+          return confirmPayment(intent.clientSecret);
+        } finally {
+          pay.disabled = false;
+        }
+      });
+      function confirmPayment(secret) {
+        return Promise.resolve(secret);
+      }
+    </script>
+  </body>
+</html>

@@ -10,6 +10,7 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/dist/**",
       "**/dist-e2e/**",
+      "**/dist-demo/**",
       "**/coverage/**",
       "**/.turbo/**",
       "**/playwright-report/**",
@@ -51,6 +52,12 @@ export default tseslint.config(
   },
   {
     files: ["**/*.test.{ts,tsx}", "e2e/**/*.ts", "**/scripts/**/*.{ts,js,mjs}"],
+    rules: { "no-console": "off" },
+  },
+  {
+    // Demo scripts pass callbacks that run inside pages and the extension's service worker.
+    files: ["e2e/demo/**/*.mjs"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser, ...globals.webextensions } },
     rules: { "no-console": "off" },
   },
   {

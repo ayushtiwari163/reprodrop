@@ -9,7 +9,8 @@
     "build": "node scripts/build.mjs",
     "build:e2e": "node scripts/build.mjs --e2e",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:demo": "node scripts/build.mjs --demo"
   },
   "dependencies": {
     "@reprodrop/capture-engine": "workspace:*",

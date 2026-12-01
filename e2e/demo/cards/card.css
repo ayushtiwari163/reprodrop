@@ -1,0 +1,158 @@
+/* Title and end cards for the ReproDrop demo video. Same tokens as the product. */
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/familjen.woff2") format("woff2");
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument.woff2") format("woff2");
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains.woff2") format("woff2");
+  font-weight: 400 700;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  display: grid;
+  place-items: center;
+  background: #eef1ef;
+  color: #16201c;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  overflow: hidden;
+}
+.card {
+  width: min(1040px, 88vw);
+  display: grid;
+  gap: 28px;
+}
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-weight: 650;
+  font-size: 26px;
+  letter-spacing: -0.015em;
+}
+.mark svg {
+  width: 34px;
+  height: 34px;
+}
+h1 {
+  margin: 0;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-weight: 650;
+  font-size: 66px;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+h1 .soft {
+  color: #0f6b5c;
+}
+p.lede {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 22px;
+  line-height: 1.45;
+  color: #3f4c46;
+}
+.specimen {
+  justify-self: start;
+  position: relative;
+  padding: 14px 20px 14px 40px;
+  background: #fbf7e8;
+  border: 1px solid #d9d0b0;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 0 #d9d0b0,
+    0 3px 8px -4px rgb(40 35 10 / 0.18);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #2c2a20;
+}
+.specimen::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #eef1ef;
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.35),
+    0 0 0 1px #d9d0b0;
+}
+.specimen b {
+  letter-spacing: 0.04em;
+}
+.specimen .k {
+  display: inline-block;
+  width: 6ch;
+  opacity: 0.65;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.facts span {
+  padding: 8px 14px;
+  border: 1px solid #b9c4bf;
+  border-radius: 999px;
+  font-size: 17px;
+  background: #fff;
+}
+pre {
+  margin: 0;
+  padding: 18px 22px;
+  background: #16201c;
+  color: #e2e9e5;
+  border-radius: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 18px;
+  line-height: 1.7;
+}
+pre .c {
+  color: #8b9a93;
+}
+.url {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  color: #0f6b5c;
+}
+.fade {
+  animation: fade 700ms ease-out both;
+}
+.fade.d1 {
+  animation-delay: 250ms;
+}
+.fade.d2 {
+  animation-delay: 550ms;
+}
+.fade.d3 {
+  animation-delay: 850ms;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

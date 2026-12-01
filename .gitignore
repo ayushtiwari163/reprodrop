@@ -13,3 +13,5 @@ test-results/
 apps/extension/*.zip
 *.tsbuildinfo
 dist-e2e/
+dist-demo/
+media/video-frames/

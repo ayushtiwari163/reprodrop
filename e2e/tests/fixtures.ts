@@ -40,6 +40,16 @@ export const test = base.extend<Fixtures>({
       args: [`--disable-extensions-except=${EXTENSION_PATH}`, `--load-extension=${EXTENSION_PATH}`],
       viewport: { width: 1280, height: 800 },
     });
+    // The extension opens its settings page on install. Wait for it and close it first, so it
+    // can't take over a tab a test has just opened.
+    for (let i = 0; i < 50; i++) {
+      const options = context.pages().find((p) => p.url().includes("/options.html"));
+      if (options) {
+        await options.close();
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
     await use(context);
     await context.close();
   },
