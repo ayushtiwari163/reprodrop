@@ -41,3 +41,19 @@ stop `pnpm dev` first.
   environment belongs to the fictional customer, not the machine that made the video.
 
 Requires `ffmpeg` with `libx264` on the PATH.
+
+## Social reel
+
+`pnpm --filter @reprodrop/e2e demo:reel` renders a 1080×1920 paper pop-up reel for Instagram,
+TikTok and X to `media/social/`: `reprodrop-reel.mp4` (English voiceover),
+`reprodrop-reel-no-voice.mp4` (for adding a sound in the app) and `reprodrop-reel-cover.jpg`.
+
+- The whole reel is HTML and CSS (`reel/reel.html`, `reel.css`): a 3D pop-up book whose paper
+  pieces stand up, a page turn between scenes, and word-by-word caption stickers. No images or
+  footage.
+- `reel/reel.js` makes every frame a pure function of time. `reel.mjs` seeks to each frame,
+  screenshots it, then encodes with ffmpeg, so renders are exact and repeatable.
+- The script lives in `SCENES` in `reel.mjs`. Captions are timed to the voiceover, which macOS
+  `say` generates (voice: Samantha). Pass `--silent` to time captions by reading speed instead.
+- `--stills 2,8,14` writes PNG stills at those times to `media/social/reel-stills/` for a quick
+  review without rendering the whole video.
