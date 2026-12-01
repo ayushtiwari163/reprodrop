@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Ask a question
-    url: https://github.com/ayushtiwari163/reprodrop/discussions/categories/q-a
+    url: https://github.com/patchyard/reprodrop/discussions/categories/q-a
     about: Setup help and how-to questions get answered in Discussions.
   - name: Suggest an idea
-    url: https://github.com/ayushtiwari163/reprodrop/discussions/categories/ideas
+    url: https://github.com/patchyard/reprodrop/discussions/categories/ideas
     about: Early ideas are easier to shape in a discussion before they become an issue.
   - name: Report a security vulnerability
-    url: https://github.com/ayushtiwari163/reprodrop/security/advisories/new
+    url: https://github.com/patchyard/reprodrop/security/advisories/new
     about: Please report security issues privately, as described in SECURITY.md.

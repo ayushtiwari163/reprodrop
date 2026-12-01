@@ -5,7 +5,7 @@
  */
 import rootPackage from "../../../../package.json";
 
-export const REPO = "ayushtiwari163/reprodrop";
+export const REPO = "patchyard/reprodrop";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const DOCS_URL = `${REPO_URL}/tree/main/docs`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
@@ -32,8 +32,8 @@ export const VERSION: string = rootPackage.version;
 /** Chrome Web Store listing. Null until the extension is published there. */
 export const CWS_URL: string | null = null;
 
-/** Published Docker image (from v0.1.1). */
-export const DOCKER_IMAGE = "ghcr.io/ayushtiwari163/reprodrop";
+/** Published Docker image (from v0.1.2, after the move to the Patchyard organization). */
+export const DOCKER_IMAGE = "ghcr.io/patchyard/reprodrop";
 
 /**
  * Whether Jira has been verified against a real Atlassian site (docs/integrations/jira-live-test.md).

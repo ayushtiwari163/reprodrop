@@ -58,5 +58,5 @@ described in [docs/architecture/security.md](../architecture/security.md).
 
 Changes to this policy are made in the public repository and noted in the
 [changelog](../../CHANGELOG.md). Questions: open a discussion at
-<https://github.com/ayushtiwari163/reprodrop/discussions>. Security issues:
-<https://github.com/ayushtiwari163/reprodrop/security/advisories/new>.
+<https://github.com/patchyard/reprodrop/discussions>. Security issues:
+<https://github.com/patchyard/reprodrop/security/advisories/new>.

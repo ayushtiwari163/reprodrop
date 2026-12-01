@@ -272,7 +272,7 @@ try {
   await end.evaluate(() => document.fonts.ready);
   await recorder.attach(end);
   recorder.mark(
-    "Run it on your own server. Open source, Apache-2.0, self-hosted, consent before recording. github.com/ayushtiwari163/reprodrop",
+    "Run it on your own server. Open source, Apache-2.0, self-hosted, consent before recording. github.com/patchyard/reprodrop",
   );
   await sleep(6000);
 

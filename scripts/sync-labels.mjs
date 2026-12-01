@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-const repo = process.argv[2] ?? "ayushtiwari163/reprodrop";
+const repo = process.argv[2] ?? "patchyard/reprodrop";
 const gh = process.env.GH ?? "gh";
 const labels = JSON.parse(
   readFileSync(path.resolve(import.meta.dirname, "../.github/labels.json"), "utf8"),
