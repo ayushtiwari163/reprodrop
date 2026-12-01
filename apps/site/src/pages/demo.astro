@@ -1,0 +1,158 @@
+---
+import fs from "node:fs";
+import Base from "../layouts/Base.astro";
+import Lightbox from "../components/Lightbox.astro";
+import Shot from "../components/Shot.astro";
+import { REPO_URL } from "../lib/facts";
+import { clock, parseVtt, url } from "../lib/site";
+import consent from "../assets/screenshots/extension-consent.webp";
+import start from "../assets/screenshots/extension-start.webp";
+import indicator from "../assets/screenshots/store-recording-indicator.webp";
+import recording from "../assets/screenshots/extension-recording.webp";
+import review from "../assets/screenshots/extension-review.webp";
+import reportDetail from "../assets/screenshots/report-detail.webp";
+import jiraPreview from "../assets/screenshots/jira-issue-preview.webp";
+
+const cues = parseVtt(
+  fs.readFileSync(new URL("../../public/media/reprodrop-demo.vtt", import.meta.url), "utf8"),
+);
+
+const steps = [
+  {
+    title: "Consent first",
+    body: "The extension lists what it captures and what it never captures, and records nothing until you agree.",
+    image: consent,
+    alt: "Consent notice in the ReproDrop popup",
+  },
+  {
+    title: "Choose what to capture",
+    body: "Pick the project and which kinds of evidence to record, then start.",
+    image: start,
+    alt: "Start screen with capture options and project picker",
+  },
+  {
+    title: "Reproduce the bug",
+    body: "A visible indicator stays on the page. Card fields and form values are never recorded.",
+    image: indicator,
+    alt: "Checkout page with the recording indicator",
+  },
+  {
+    title: "Watch the evidence add up",
+    body: "Clicks, errors and failed requests are counted as they happen. Take screenshots, pause, or stop.",
+    image: recording,
+    alt: "Popup showing counts of clicks, errors, failed requests and screenshots",
+  },
+  {
+    title: "Review before sending",
+    body: "Steps are generated. Edit them, delete screenshots you don't want to share, then submit.",
+    image: review,
+    alt: "Review page with steps, screenshots and timeline",
+  },
+  {
+    title: "The developer's report",
+    body: "Steps, the failing request, the error behind it, screenshots and the environment, in one place.",
+    image: reportDetail,
+    alt: "Report detail page",
+  },
+  {
+    title: "File it in Jira",
+    body: "One click creates the issue with screenshots attached. Shown here in ReproDrop's built-in Jira mock.",
+    image: jiraPreview,
+    alt: "Jira issue preview in mock mode",
+  },
+];
+---
+
+<Base
+  title="Demo"
+  description="Watch ReproDrop record a real checkout bug, or step through it screen by screen, with the full transcript."
+  path="/demo/"
+>
+  <section class="container section page-intro">
+    <h1 class="page-title">See ReproDrop on a real bug</h1>
+    <p class="lede">
+      A fictional store, Northwind Outfitters, has a real checkout bug: the payment request fails
+      and the page throws an error, but the customer sees nothing. Support reproduces it with
+      ReproDrop. Everything shown is the real product; Jira is in its built-in mock mode.
+    </p>
+    <div class="video">
+      <video
+        controls
+        preload="metadata"
+        playsinline
+        width="1280"
+        height="720"
+        poster={url("/media/reprodrop-demo-poster.webp")}
+        data-track="cta/demo-play"
+      >
+        <source src={url("/media/reprodrop-demo.mp4")} type="video/mp4" />
+        <track
+          kind="captions"
+          src={url("/media/reprodrop-demo.vtt")}
+          srclang="en"
+          label="English"
+          default
+        />
+      </video>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="walk-title">
+    <h2 id="walk-title" class="section-title">Step through it</h2>
+    <div
+      class="walkthrough"
+      data-walkthrough
+      tabindex="0"
+      aria-label="Demo walkthrough. Use the arrow keys to move between steps."
+    >
+      <div class="walkthrough__tabs" role="tablist">
+        {
+          steps.map((step, i) => (
+            <button type="button" role="tab" data-goto aria-selected={i === 0 ? "true" : "false"}>
+              <span class="mono">{i + 1}</span> {step.title}
+            </button>
+          ))
+        }
+      </div>
+      {
+        steps.map((step, i) => (
+          <div class="walkthrough__step" data-step hidden={i !== 0}>
+            <Shot src={step.image} alt={step.alt} sizes="(max-width: 960px) 100vw, 760px" />
+            <div>
+              <h3>
+                {i + 1}. {step.title}
+              </h3>
+              <p>{step.body}</p>
+            </div>
+          </div>
+        ))
+      }
+      <div class="walkthrough__nav">
+        <button class="rd-btn" type="button" data-prev>Previous</button>
+        <button class="rd-btn rd-btn--primary" type="button" data-next>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="transcript-title">
+    <details class="transcript">
+      <summary><h2 id="transcript-title" class="section-title">Transcript</h2></summary>
+      <ol>
+        {
+          cues.map((cue) => (
+            <li>
+              <span class="mono muted">{clock(cue.start)}</span> {cue.text}
+            </li>
+          ))
+        }
+      </ol>
+    </details>
+    <p class="muted small">
+      The video and screenshots are generated by scripts in the repository (<a
+        href={`${REPO_URL}/tree/main/e2e/demo`}>e2e/demo</a
+      >), so they can be checked and rebuilt.
+    </p>
+  </section>
+
+  <Lightbox />
+</Base>

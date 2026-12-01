@@ -45,6 +45,35 @@ CI runs the same commands. Please:
   migration in `infra/migrations`. Never edit a migration that has been released.
 - Keep pull requests focused. Unrelated refactors make review slower.
 
+## Branches and pull requests
+
+`main`, `qa` and `develop` are protected: nobody pushes to them directly, the maintainer included.
+Every change arrives through a pull request that passes CI, and only the maintainer merges.
+
+```
+feature/*  fix/*  chore/*  docs/*  refactor/*  test/*
+        │  pull request (squash)
+        ▼
+     develop ──── pull request (merge commit) ───▶ qa ──── pull request (merge commit) ───▶ main ── tag vX.Y.Z
+                                                   ▲                                         │
+                                                   └──── back-merge after a hotfix ──────────┤
+     hotfix/* ─────────────────────────── pull request ──────────────────────────────────────┘
+```
+
+- **Start from `develop`** and name the branch after the kind of change, in lowercase:
+  `feature/jira-custom-fields`, `fix/share-link-expiry`, `docs/kubernetes-guide`. Open the pull
+  request **into `develop`**. Pull requests from forks can use any branch name.
+- **`develop` → `qa`**: the maintainer promotes `develop` when it's ready to test as a release
+  candidate.
+- **`qa` → `main`**: after testing, `qa` is promoted to `main` and tagged. See
+  [docs/releasing.md](docs/releasing.md).
+- **Hotfixes** branch from `main` as `hotfix/…`, go straight into `main`, and `main` is then merged
+  back into `qa` and `develop`.
+
+A **Branch policy** check enforces these directions, so a pull request from the wrong branch fails
+before review. Feature pull requests are squash-merged; promotions use merge commits so the three
+branches share history.
+
 ## Writing interface copy
 
 The dashboard and extension use plain, specific language in sentence case. Buttons say what they do

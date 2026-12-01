@@ -9,6 +9,7 @@ import { api, errorMessage } from "../lib/api";
 import { relativeTime } from "../lib/format";
 import { useSession } from "../lib/session";
 import type { DashboardSummary } from "../lib/types";
+import { EXTENSION_GUIDE_URL } from "../lib/links";
 
 const ACTION_TEXT: Record<string, string> = {
   "report.create": "submitted a report",
@@ -94,7 +95,7 @@ function GettingStarted({ hasJira }: { hasJira: boolean }) {
       done: false,
       title: "Install the browser extension",
       body: "Load it in Chrome, then paste your server URL and token in its settings.",
-      href: "https://github.com/ayushtiwari163/reprodrop/blob/main/docs/setup/extension.md",
+      href: EXTENSION_GUIDE_URL,
       cta: "Install guide",
     },
     {

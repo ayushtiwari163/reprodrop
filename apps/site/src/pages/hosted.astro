@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { HOSTED_INTEREST_URL, IDEAS_URL } from "../lib/facts";
+import { url } from "../lib/site";
+
+const interestUrl = HOSTED_INTEREST_URL ?? IDEAS_URL;
+---
+
+<Base
+  title="Hosted version"
+  description="There is no hosted ReproDrop. It's self-hosted only. If your team would use a hosted version, say so in GitHub Discussions."
+  path="/hosted/"
+>
+  <section class="container section narrow">
+    <h1 class="page-title">Is there a hosted ReproDrop?</h1>
+    <p class="lede">
+      No. ReproDrop is self-hosted only: you run one container and Postgres on a server you control.
+    </p>
+    <p>
+      We're gauging whether a hosted version would be useful. There's no date, no price and no
+      early-access list, and we won't imply there is one.
+    </p>
+    <p>
+      If your team would use a hosted ReproDrop, or needs a different kind of license, say so in
+      GitHub Discussions. It's public and uses your GitHub account; subscribe to the discussion to
+      hear if anything changes.
+    </p>
+    <div class="hero__cta">
+      <a
+        class="rd-btn rd-btn--primary"
+        href={interestUrl}
+        data-track="cta/hosted-interest-discussion"
+      >
+        Tell us in GitHub Discussions
+      </a>
+      <a class="rd-btn" href={url("/#self-host")} data-track="cta/selfhost-hosted"
+        >Self-host it today</a
+      >
+    </div>
+  </section>
+</Base>

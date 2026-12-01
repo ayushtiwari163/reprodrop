@@ -1,0 +1,22 @@
+---
+import { PinMark } from "@reprodrop/ui";
+import { DOCS_URL, REPO_URL } from "../lib/facts";
+import { url } from "../lib/site";
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="wordmark" href={url("/")} aria-label="ReproDrop home">
+      <PinMark size={22} />
+      <span>ReproDrop</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href={url("/#how")}>How it works</a>
+      <a href={url("/#jira")}>Jira</a>
+      <a href={url("/#privacy")}>Privacy</a>
+      <a href={url("/#self-host")}>Self-host</a>
+      <a href={DOCS_URL} data-track="cta/docs-nav">Docs</a>
+    </nav>
+    <a class="rd-btn site-header__gh" href={REPO_URL} data-track="cta/github-nav">View on GitHub</a>
+  </div>
+</header>

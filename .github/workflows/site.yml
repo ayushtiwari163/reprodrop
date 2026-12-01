@@ -1,0 +1,85 @@
+name: Site
+
+# Builds and tests the marketing site on pull requests that touch it, and publishes it to GitHub Pages
+# when main changes. Analytics are added only to the published build, and only when the repository
+# variable GOATCOUNTER_CODE is set.
+
+on:
+  pull_request:
+    paths:
+      - "apps/site/**"
+      - "packages/ui/**"
+      - "docs/**"
+      - "README.md"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/site.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/site/**"
+      - "packages/ui/**"
+      - "docs/**"
+      - "README.md"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @reprodrop/site exec playwright install --with-deps chromium
+      # Tested without analytics, so the tests can prove the page makes no third-party requests.
+      - run: pnpm --filter @reprodrop/site build
+      - run: pnpm --filter @reprodrop/site test:site
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: site-playwright-report
+          path: |
+            apps/site/playwright-report
+            apps/site/test-results
+          retention-days: 7
+      - name: Build for publishing
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          PUBLIC_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+        run: pnpm --filter @reprodrop/site build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: apps/site/dist
+
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

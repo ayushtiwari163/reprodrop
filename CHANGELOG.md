@@ -7,6 +7,21 @@ release process.
 
 ## [Unreleased]
 
+### Added
+
+- Project website (`apps/site`), published to GitHub Pages from `main`: what ReproDrop captures and
+  never captures, the demo video with captions and a transcript, a step-by-step walkthrough, and
+  self-hosting instructions. It sets no cookies and loads nothing from other sites. Visit counts are
+  off unless the `GOATCOUNTER_CODE` repository variable is set, and are skipped for visitors who send
+  Do Not Track or Global Privacy Control.
+
+### Changed
+
+- Protected `main`, `qa` and `develop` branches with a pull-request-only promotion flow
+  (develop → qa → main) enforced by a Branch policy check. See CONTRIBUTING.md.
+- A ReproDrop server's home page (`/`) now says what it is and offers sign-in, account creation (when
+  sign-up is open) and a link to the extension, instead of a marketing page.
+
 ## [0.1.1] - 2026-12-01
 
 ### Highlights

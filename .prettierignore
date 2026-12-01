@@ -10,3 +10,4 @@ data
 dist-e2e
 dist-demo
 media
+.astro
