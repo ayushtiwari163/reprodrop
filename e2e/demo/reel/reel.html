@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ReproDrop reel</title>
+    <!--
+      A 1080×1920 paper pop-up reel, drawn entirely in HTML and CSS. Nothing animates on its own:
+      reel.mjs calls window.__reel.init(config) with scene timings and captions, then
+      window.__reel.seek(t) for every frame, so each frame is exact and repeatable.
+    -->
+    <link rel="stylesheet" href="/reel/reel.css" />
+  </head>
+  <body>
+    <div class="texture"></div>
+    <div class="dots dots--bl"></div>
+    <div class="dots dots--tr"></div>
+
+    <div class="term">~/patchyard $ reprodrop</div>
+    <div class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1" />
+        <path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" />
+      </svg>
+      Link in <b>bio</b>
+    </div>
+
+    <!-- Scene headings (top left) -->
+    <div class="heading" data-scene="bug">
+      <span class="tag tag--xl">Stop asking for</span>
+      <span class="tag tag--xl tag--yellow">steps to reproduce</span>
+    </div>
+    <div class="heading" data-scene="questions">
+      <span class="tag">The back-and-forth</span>
+    </div>
+    <div class="heading heading--row" data-scene="record">
+      <span class="tile">1</span><span class="tag">Record</span>
+    </div>
+    <div class="heading heading--row" data-scene="capture">
+      <span class="tile">2</span><span class="tag">Capture</span>
+    </div>
+    <div class="heading heading--row" data-scene="review">
+      <span class="tile">3</span><span class="tag">Review</span>
+    </div>
+    <div class="heading" data-scene="private">
+      <span class="tag tag--red">Never recorded</span>
+    </div>
+    <div class="heading" data-scene="end">
+      <span class="tag">Self-host it</span>
+      <span class="tag tag--mono">docker compose up</span>
+    </div>
+
+    <!-- The pop-up book -->
+    <div class="stage">
+      <div class="book">
+        <div class="cover"></div>
+        <div class="page page--l"></div>
+        <div class="page page--r"></div>
+
+        <!-- 0. The bug report everyone gets -->
+        <section class="spread" data-scene="bug">
+          <div class="piece" data-x="120" data-y="540" data-w="760" data-h="400" data-d="0">
+            <div class="card chat">
+              <div class="chat__who"><span class="avatar">PS</span><b>Priya</b> · Support</div>
+              <p class="chat__msg">pay button doesnt work??</p>
+              <p class="chat__time">4:52 pm</p>
+            </div>
+          </div>
+          <div class="piece" data-x="0" data-y="625" data-w="120" data-h="170" data-d="0.35">
+            <div class="card qmark qmark--yellow">?</div>
+          </div>
+          <div class="piece" data-x="800" data-y="625" data-w="120" data-h="220" data-d="0.5">
+            <div class="card qmark qmark--lav">?</div>
+          </div>
+        </section>
+
+        <!-- 1. The questions that follow -->
+        <section class="spread" data-scene="questions">
+          <div class="piece" data-x="10" data-y="40" data-w="500" data-h="160" data-d="0.1">
+            <div class="card bubble">Which page?</div>
+          </div>
+          <div class="piece" data-x="400" data-y="240" data-w="520" data-h="160" data-d="0.45">
+            <div class="card bubble bubble--right">Which browser?</div>
+          </div>
+          <div class="piece" data-x="10" data-y="440" data-w="580" data-h="160" data-d="0.8">
+            <div class="card bubble">What did you click?</div>
+          </div>
+          <div class="piece" data-x="260" data-y="635" data-w="660" data-h="160" data-d="1.15">
+            <div class="card bubble bubble--right bubble--yellow">Anything in the console?</div>
+          </div>
+        </section>
+
+        <!-- 2. Record -->
+        <section class="spread" data-scene="record">
+          <div class="piece" data-x="50" data-y="580" data-w="820" data-h="640" data-d="0">
+            <div class="card browser">
+              <div class="browser__bar">
+                <i></i><i></i><i></i>
+                <span class="browser__url">shop.example/checkout</span>
+              </div>
+              <div class="browser__body">
+                <h3>Checkout</h3>
+                <label>Email</label>
+                <div class="field">jordan@example.com</div>
+                <label>Card number</label>
+                <div class="field">4242 4242 4242 4242</div>
+                <div class="pay" data-role="pay">Pay $159.00</div>
+              </div>
+              <div class="rec">
+                <span class="rec__dot" data-role="dot"></span>Recording
+                <code data-role="timer">00:00</code>
+              </div>
+              <div class="stamp stamp--500" data-role="fail">POST 500</div>
+              <svg class="cursor" data-role="cursor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3l14 8-6 1.5L10 19z" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Capture: what the report contains -->
+        <section class="spread" data-scene="capture">
+          <div class="piece" data-x="0" data-y="230" data-w="480" data-h="370" data-d="0">
+            <div class="card steps">
+              <h4>Steps to reproduce</h4>
+              <ol>
+                <li>Open /checkout</li>
+                <li>Fill in “Email”</li>
+                <li>Click “Pay $159.00”</li>
+              </ol>
+            </div>
+          </div>
+          <div class="piece" data-x="490" data-y="250" data-w="430" data-h="290" data-d="0.3">
+            <div class="label">
+              <div class="label__ref"><i></i>RD-4</div>
+              <dl>
+                <dt>LOC.</dt>
+                <dd>shop.example/checkout</dd>
+                <dt>DATE</dt>
+                <dd>1.XII.2026 16:51</dd>
+                <dt>DET.</dt>
+                <dd>Chrome 142 · macOS</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="piece" data-x="280" data-y="450" data-w="640" data-h="120" data-d="0.65">
+            <div class="card chip chip--red"><b>TypeError</b> in checkout.js</div>
+          </div>
+          <div class="piece" data-x="280" data-y="610" data-w="640" data-h="120" data-d="0.9">
+            <div class="card chip chip--amber"><b>POST 500</b> /v2/payments</div>
+          </div>
+          <div class="piece" data-x="10" data-y="625" data-w="250" data-h="240" data-d="1.15">
+            <div class="polaroid">
+              <div class="polaroid__img"><i></i><i></i><i></i><b></b></div>
+              <span>+00:03.0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Review -->
+        <section class="spread" data-scene="review">
+          <div class="piece" data-x="140" data-y="600" data-w="640" data-h="660" data-d="0">
+            <div class="card panel">
+              <div class="panel__head">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M10.2 13.8 3.5 20.5"
+                    stroke="#16201c"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="14.5" cy="9.5" r="6.2" fill="#c8392a" />
+                  <circle cx="12.6" cy="7.6" r="1.7" fill="#fff" opacity=".55" />
+                </svg>
+                ReproDrop
+              </div>
+              <p class="panel__sub">review before sending</p>
+              <ul class="panel__list">
+                <li data-role="check"><i></i>Edit the steps</li>
+                <li data-role="check"><i></i>Delete a screenshot</li>
+                <li data-role="check"><i></i>Add what you expected</li>
+                <li data-role="check"><i></i>Submit report</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Never recorded -->
+        <section class="spread" data-scene="private">
+          <div class="piece" data-x="5" data-y="560" data-w="295" data-h="380" data-d="0">
+            <div class="card secret">
+              <span>Passwords</span><code>••••••••</code
+              ><em class="stamp" data-role="never">Never</em>
+            </div>
+          </div>
+          <div class="piece" data-x="312" data-y="610" data-w="295" data-h="380" data-d="0.25">
+            <div class="card secret">
+              <span>Card numbers</span><code>•••• 4242</code
+              ><em class="stamp" data-role="never">Never</em>
+            </div>
+          </div>
+          <div class="piece" data-x="620" data-y="560" data-w="295" data-h="380" data-d="0.5">
+            <div class="card secret">
+              <span>What you type</span><code>Jordan R▍</code
+              ><em class="stamp" data-role="never">Never</em>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. End -->
+        <section class="spread" data-scene="end">
+          <div class="piece" data-x="40" data-y="440" data-w="840" data-h="400" data-d="0">
+            <div class="card sign">
+              <div class="sign__mark">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M10.2 13.8 3.5 20.5"
+                    stroke="#16201c"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="14.5" cy="9.5" r="6.2" fill="#c8392a" />
+                  <circle cx="12.6" cy="7.6" r="1.7" fill="#fff" opacity=".55" />
+                </svg>
+                ReproDrop
+              </div>
+              <p>Bug reports with the evidence attached.</p>
+            </div>
+          </div>
+          <div class="piece" data-x="10" data-y="610" data-w="240" data-h="116" data-d="0.35">
+            <div class="card badge badge--yellow">Free</div>
+          </div>
+          <div class="piece" data-x="265" data-y="625" data-w="370" data-h="116" data-d="0.55">
+            <div class="card badge badge--teal">Open source</div>
+          </div>
+          <div class="piece" data-x="650" data-y="610" data-w="270" data-h="116" data-d="0.75">
+            <div class="card badge badge--lav">Self-hosted</div>
+          </div>
+        </section>
+
+        <div class="turn">
+          <div class="turn__face turn__face--front"></div>
+          <div class="turn__face turn__face--back"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="captions"></div>
+    <div class="handle" data-scene="end">by @patchyard</div>
+
+    <script src="/reel/reel.js"></script>
+  </body>
+</html>

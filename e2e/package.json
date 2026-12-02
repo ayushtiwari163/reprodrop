@@ -12,7 +12,8 @@
     "demo:build": "pnpm run build && pnpm --filter @reprodrop/extension build:demo",
     "demo:video": "node demo/record.mjs",
     "demo:screenshots": "node demo/screenshots.mjs",
-    "demo:store-assets": "node demo/store-assets.mjs"
+    "demo:store-assets": "node demo/store-assets.mjs",
+    "demo:reel": "node demo/reel/reel.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1",

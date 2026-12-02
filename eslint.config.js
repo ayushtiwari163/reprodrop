@@ -67,7 +67,7 @@ export default tseslint.config(
   },
   {
     // Demo scripts pass callbacks that run inside pages and the extension's service worker.
-    files: ["e2e/demo/**/*.mjs"],
+    files: ["e2e/demo/**/*.{mjs,js}"],
     languageOptions: { globals: { ...globals.node, ...globals.browser, ...globals.webextensions } },
     rules: { "no-console": "off" },
   },
