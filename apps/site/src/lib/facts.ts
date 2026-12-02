@@ -46,7 +46,7 @@ export const JIRA_STATUS: { verified: boolean; date?: string } = { verified: fal
 export const HOSTED_URL = "https://reprodrop.onrender.com";
 
 /** Project contact email: hosted-server account deletion and abuse reports. */
-export const CONTACT_EMAIL = "coded404@gmail.com";
+export const CONTACT_EMAIL = "codead404@gmail.com";
 
 export const CLONE_COMMANDS = [
   `git clone ${REPO_URL}.git`,
