@@ -7,6 +7,11 @@ release process.
 
 ## [Unreleased]
 
+### Fixed
+
+- The website's contact address for the free hosted server is codead404@gmail.com. It was listed
+  with a typo.
+
 ### Added
 
 - A free, best-effort ReproDrop server run by Patchyard at https://reprodrop.onrender.com. The
